@@ -24,5 +24,13 @@ public class GenerationSettings {
         features.remove(feature);
     }
 
+    public void replaceWith(GenerationSettings other) {
+        this.seed = other.seed;
+        world.copyValuesFrom(other.world);
+        world.island.copyValuesFrom(other.world.island);
+        features.clear();
+        features.addAll(other.features);
+    }
+
     // TODO: reorder features, etc. (for the UI)
 }

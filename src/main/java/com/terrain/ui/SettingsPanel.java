@@ -9,6 +9,9 @@ import javafx.scene.layout.VBox;
 import com.terrain.entity.model.feature.Feature;
 import com.terrain.entity.model.feature.FeatureType;
 import com.terrain.generation.WorldSetting;
+import javafx.stage.FileChooser;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 import java.io.File;
 import java.util.function.Consumer;
@@ -22,6 +25,8 @@ public class SettingsPanel extends VBox {
     private final VBox worldHolder = new VBox();
     private final VBox featureList = new VBox(8);
     private final ComboBox<FeatureType> typeDropdown = new ComboBox<>();
+    private final Label statusBanner = new Label();
+    private final PauseTransition bannerTimer = new PauseTransition(Duration.seconds(5));
     private ParameterSection islandSettingsSection;
 
     // a consumer is a function that takes one argument and returns nothing. used to pass the controller's onAddFeature
@@ -31,6 +36,8 @@ public class SettingsPanel extends VBox {
     private Consumer<Feature> onRemoveFeature = feature -> {
     };
     private Consumer<File> onSave = file -> {
+    };
+    private Consumer<File> onLoad = file -> {
     };
 
     // a runnable is a function that takes no arguments and returns nothing
@@ -81,7 +88,46 @@ public class SettingsPanel extends VBox {
         cleanupButton.setOnAction(e -> onCleanup.run());
         cleanupStatus.setWrapText(true);
 
-        getChildren().addAll(title, addRow, scroll, generateButton, cleanupButton, cleanupStatus);
+        Button saveButton = new Button("Save");
+        saveButton.setMaxWidth(Double.MAX_VALUE);
+        saveButton.setOnAction(e -> {
+            FileChooser chooser = new FileChooser();
+            chooser.setTitle("Save File");
+            chooser.setInitialFileName("map");
+            chooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("TMAP Files", "*.tmap"));
+
+            File file = chooser.showSaveDialog(saveButton.getScene().getWindow());
+            if (file != null) {          // null if the user cancels
+                onSave.accept(file);
+            }
+        });
+
+        Button loadButton = new Button("Load");
+        loadButton.setMaxWidth(Double.MAX_VALUE);
+        loadButton.setOnAction(e -> {
+            FileChooser chooser = new FileChooser();
+            chooser.setTitle("Load File");
+            chooser.setInitialFileName("map");
+            chooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("TMAP Files", "*.tmap"));
+            File file = chooser.showOpenDialog(loadButton.getScene().getWindow());
+            if (file != null) {          // null if the user cancels
+                onLoad.accept(file);
+            }
+        });
+
+        statusBanner.setMaxWidth(Double.MAX_VALUE);
+        statusBanner.setPadding(new Insets(6, 10, 6, 10));
+        statusBanner.setWrapText(true);
+        statusBanner.setVisible(false);
+        statusBanner.setManaged(false);
+        bannerTimer.setOnFinished(e -> {
+            statusBanner.setVisible(false);
+            statusBanner.setManaged(false);
+        });
+
+        getChildren().addAll(title, addRow, scroll, generateButton, cleanupButton, saveButton, loadButton, cleanupStatus, statusBanner);
     }
 
     // call the terrain cleanup controller when "Clean up" is pressed
@@ -105,6 +151,10 @@ public class SettingsPanel extends VBox {
 
     public void setOnSave(Consumer<File> onSave) {
         this.onSave = onSave;
+    }
+
+    public void setOnLoad(Consumer<File> onLoad) {
+        this.onLoad = onLoad;
     }
 
     // call controller's onGenerate when "Generate" is pressed
@@ -144,6 +194,20 @@ public class SettingsPanel extends VBox {
             featureList.getChildren().remove(section);
             onRemoveFeature.accept(feature);
         }));
+    }
+
+    public void clearFeatureSections() {
+        featureList.getChildren().clear();
+    }
+
+    public void showStatus(String message, boolean isDone) {
+        statusBanner.setText(message);
+        statusBanner.setStyle(isDone
+                ? "-fx-background-color: #2e6f40; -fx-text-fill: #ffffff; -fx-background-radius: 4;"
+                : "-fx-background-color: #950606; -fx-text-fill: #ffffff; -fx-background-radius: 4;");
+        statusBanner.setVisible(true);
+        statusBanner.setManaged(true);
+        bannerTimer.playFromStart();   // restarts the 3s countdown if a banner is there
     }
 
     // TODO: reordering of features (important)

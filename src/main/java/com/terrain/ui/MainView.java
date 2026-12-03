@@ -2,6 +2,7 @@ package com.terrain.ui;
 
 import com.terrain.data_access.InMemoryTerrainDataAccess;
 import com.terrain.data_access.TerrainBinaryStorage;
+import com.terrain.entity.model.feature.Feature;
 import com.terrain.generation.GenerationSettings;
 import com.terrain.interface_adapter.Controller;
 
@@ -44,6 +45,20 @@ public class MainView extends SplitPane {
         SaveDataInteractor saveDataInteractor = new SaveDataInteractor(dataAccess, saveDataPresenter);
         SaveDataController saveDataController = new SaveDataController(saveDataInteractor, settings);
         settingsPanel.setOnSave(saveDataController::onSave);
+        settingsPanel.setOnLoad(saveDataController::onLoad);
+
+        saveDataViewModel.addPropertyChangeListener(evt -> {
+            if (SaveDataViewModel.LOADED.equals(evt.getPropertyName())) {
+                settingsPanel.setWorldSettings(settings.world);
+                settingsPanel.clearFeatureSections();
+                for (Feature f : settings.features) {
+                    settingsPanel.addFeatureSection(f);
+                }
+                settingsPanel.showStatus(saveDataViewModel.getMessage(), true);
+            } else {
+                settingsPanel.showStatus(saveDataViewModel.getMessage(), false);
+            }
+        });
 
         TerrainCleanupViewModel cleanupViewModel = new TerrainCleanupViewModel();
         TerrainCleanupPresenter cleanupPresenter = new TerrainCleanupPresenter(cleanupViewModel);

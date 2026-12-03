@@ -1,12 +1,16 @@
 package com.terrain.use_case.save_data;
 
+import com.terrain.data_access.InMemoryTerrainDataAccess;
 import com.terrain.entity.model.TerrainMap;
+import com.terrain.entity.model.feature.Feature;
+import com.terrain.generation.GenerationSettings;
 import com.terrain.interface_adapter.save_data.SaveDataController;
+import com.terrain.ui.SettingsPanel;
 
 import java.io.File;
 import java.io.IOException;
 
-public class SaveDataInteractor implements SaveDataInputBoundary{
+public class SaveDataInteractor implements SaveDataInputBoundary {
     private final DataAccessInterface dataAccess;
     private final SaveDataOutputBoundary saveDataPresenter;
 
@@ -16,9 +20,9 @@ public class SaveDataInteractor implements SaveDataInputBoundary{
     }
 
     @Override
-    public void save(TerrainMap map, File file) {
+    public void save(GenerationSettings settings, File file) {
         try {
-            dataAccess.save(map, file);
+            dataAccess.save(settings, file);
             saveDataPresenter.prepareSaveView("File saved successfully");
         } catch (IOException e) {
             saveDataPresenter.prepareSaveView("Error while saving TerrainMap: " + e.getMessage());
@@ -26,9 +30,12 @@ public class SaveDataInteractor implements SaveDataInputBoundary{
     }
 
     @Override
-    public void load(File file) {
+    public void load(GenerationSettings oldSettings, File file) {
         try {
-            saveDataPresenter.prepareLoadView(dataAccess.load(file));;
+            GenerationSettings settings = dataAccess.load(file);
+            oldSettings.replaceWith(settings);
+            saveDataPresenter.prepareLoadView(settings);
+
         } catch (IOException e) {
             System.out.println("Error while loading TerrainMap: " + e.getMessage());
             saveDataPresenter.prepareLoadView(null);
