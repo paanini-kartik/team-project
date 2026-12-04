@@ -2,7 +2,9 @@ package com.terrain.view;
 
 import java.io.File;
 import java.util.List;
+import java.util.Random;
 import java.util.function.Consumer;
+import java.util.function.LongConsumer;
 
 import com.terrain.entity.model.WorldSetting;
 import com.terrain.use_case.apply_features.Feature;
@@ -13,6 +15,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -29,6 +33,7 @@ public class SettingsPanel extends VBox {
     private final VBox featureList = new VBox(8);
     private final ComboBox<FeatureType> typeDropdown = new ComboBox<>();
     private ParameterSection islandSettingsSection;
+    private final TextField seedField = new TextField();
 
     // a consumer is a function that takes one argument and returns nothing. used to pass the controller's onAddFeature
     // and onRemoveFeature methods such that they can be called whenever.
@@ -39,6 +44,8 @@ public class SettingsPanel extends VBox {
     private Consumer<File> onSave = file -> {
     };
     private Consumer<File> onLoad = file -> {
+    };
+    private LongConsumer onSeedChanged = seed -> {
     };
 
     // a runnable is a function that takes no arguments and returns nothing
@@ -75,6 +82,24 @@ public class SettingsPanel extends VBox {
 
         HBox addRow = new HBox(8, addButton, typeDropdown);
 
+        seedField.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().matches("-?\\d{0,19}") ? change : null));
+        seedField.setPromptText("Seed");
+
+        seedField.textProperty().addListener((obs, oldText, newText) -> {
+            try {
+                onSeedChanged.accept(Long.parseLong(newText));
+            } catch (NumberFormatException ex) {
+                // empty or just "-": ignore until it's a valid number
+            }
+        });
+
+        Button randomButton = new Button("🎲");
+        randomButton.setOnAction(e -> setSeed(new Random().nextLong(1_000_000_000_000_000_000L)));
+
+        HBox seedRow = new HBox(8, new Label("Seed"), seedField, randomButton);
+        HBox.setHgrow(seedField, Priority.ALWAYS);
+
         // setup scrolling; the world section scrolls along with the features, above them
         ScrollPane scroll = new ScrollPane(new VBox(8, worldHolder, featureList));
         scroll.setFitToWidth(true);
@@ -106,7 +131,7 @@ public class SettingsPanel extends VBox {
         });
         HBox fileRow = new HBox(8, saveButton, loadButton);
 
-        getChildren().addAll(title, addRow, scroll, generateButton, cleanupButton, cleanupStatus, selectedLocation, fileRow);
+        getChildren().addAll(title, addRow, seedRow, scroll, generateButton, cleanupButton, cleanupStatus, selectedLocation, fileRow);
     }
 
     // asks the user for a terrain file to save to or load from; null if they cancel
@@ -157,6 +182,15 @@ public class SettingsPanel extends VBox {
     // Called whenever a world setting is edited.
     public void setOnWorldChanged(Runnable onWorldChanged) {
         this.onWorldChanged = onWorldChanged;
+    }
+
+    public void setOnSeedChanged(LongConsumer onSeedChanged) {
+        this.onSeedChanged = onSeedChanged;
+    }
+
+    // shows a seed in the field
+    public void setSeed(long seed) {
+        seedField.setText(Long.toString(seed));
     }
 
     // Shows the always-present, non-removable world section above the features.
