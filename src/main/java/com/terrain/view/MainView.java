@@ -4,7 +4,6 @@ import com.terrain.interface_adapter.apply_features.ApplyFeaturesViewModel;
 import com.terrain.interface_adapter.generate_terrain.GenerateTerrainViewModel;
 import com.terrain.interface_adapter.save_data.SaveDataViewModel;
 import com.terrain.interface_adapter.terrain_cleanup.TerrainCleanupViewModel;
-
 import javafx.scene.control.Alert;
 import javafx.scene.control.SplitPane;
 
