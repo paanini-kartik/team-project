@@ -4,7 +4,7 @@ import com.terrain.interface_adapter.apply_features.ApplyFeaturesViewModel;
 import com.terrain.interface_adapter.generate_terrain.GenerateTerrainViewModel;
 import com.terrain.interface_adapter.save_data.SaveDataViewModel;
 import com.terrain.interface_adapter.terrain_cleanup.TerrainCleanupViewModel;
-import com.terrain.use_case.apply_features.Feature;
+
 import javafx.scene.control.Alert;
 import javafx.scene.control.SplitPane;
 
@@ -50,6 +50,8 @@ public class MainView extends SplitPane {
                 new Alert(Alert.AlertType.INFORMATION, saveDataViewModel.getMessage()).showAndWait();
             }
         });
+
+        mapView.setOnTileSelected((x, y) -> settingsPanel.setSelectedLocation(x, y));
 
         // implicit SplitPane.getItems() ...
         getItems().addAll(settingsPanel, mapView);
