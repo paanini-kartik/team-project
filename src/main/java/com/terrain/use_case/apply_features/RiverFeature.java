@@ -9,11 +9,21 @@ import com.terrain.entity.model.feature.parameter.CoordinateParameter;
 import com.terrain.entity.model.feature.parameter.NumberParameter;
 
 public class RiverFeature extends Feature {
-    private final CoordinateParameter start = coordinate("Start", 0, 0);
-    private final CoordinateParameter end = coordinate("End", 100, 100);
+    private final CoordinateParameter start;
+    private final CoordinateParameter end;
     private final NumberParameter width = number("Width", 5, 1, 20);
     private final NumberParameter pull = number("Pull", 0.5, 0, 1);
     private final NumberParameter wobble = number("Wobble (radians)", 1.57, 0, 6.28);
+
+    public RiverFeature(int x, int y) {
+        this.start = coordinate("Start", 0, 0);
+        this.end = coordinate("End", 100, 100);
+    }
+
+    public RiverFeature() {
+        this.start = coordinate("Start", 0, 0);
+        this.end = coordinate("End", 100, 100);
+    }
 
     @Override
     public String getName() {
@@ -32,7 +42,7 @@ public class RiverFeature extends Feature {
         int[] start = {startX, startY};
         int[] end = {endX, endY};
         Path path = new Path(start, end, wd);
-        List<int[]> riverPath = path.generate(0, map, p, wb);
+        List<int[]> riverPath = path.generate(random, map, p, wb);
 
         for (int[] coordinate : riverPath) {
             map.getTile(coordinate[0], coordinate[1]).setType(TileType.WATER);

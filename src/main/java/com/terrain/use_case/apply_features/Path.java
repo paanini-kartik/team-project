@@ -1,6 +1,8 @@
 package com.terrain.use_case.apply_features;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 import com.terrain.entity.model.TerrainMap;
 
@@ -16,8 +18,7 @@ public class Path {
         this.width = width;
     }
 
-    public List<int[]> generate(int seed, TerrainMap map, double pull, double wobble) {
-        Random random = new Random(seed);
+    public List<int[]> generate(Random random, TerrainMap map, double pull, double wobble) {
         double x = start[0], y = start[1];
         double horizon = Math.toRadians(50); // checks whether the path passes an "event horizon" by which point it can't turn back to reach the end
         double baseAngle = Math.atan2(end[1]-y, end[0]-x); // angle between start and end

@@ -1,22 +1,27 @@
 package com.terrain.view;
 
-import javafx.geometry.Insets;
-import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;
-import javafx.stage.Window;
-
-import com.terrain.use_case.apply_features.Feature;
-import com.terrain.use_case.apply_features.FeatureType;
-import com.terrain.entity.model.WorldSetting;
-
 import java.io.File;
 import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
+
+import com.terrain.entity.model.WorldSetting;
+import com.terrain.use_case.apply_features.Feature;
+import com.terrain.use_case.apply_features.FeatureType;
+
+import javafx.geometry.Insets;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import javafx.stage.Window;
 
 // A panel that displays the settings for the terrain generator, including the world size and the list of features.
 // This setup allows us to keep all toolkit code out of the model, and to keep the model code free of any toolkit
@@ -52,6 +57,7 @@ public class SettingsPanel extends VBox {
     private Runnable onCleanup = () -> {
     };
     private final Label cleanupStatus = new Label();
+    private final Label selectedLocation = new Label();
 
     public SettingsPanel() {
 
@@ -125,7 +131,7 @@ public class SettingsPanel extends VBox {
         });
         HBox fileRow = new HBox(8, saveButton, loadButton);
 
-        getChildren().addAll(title, addRow, seedRow, scroll, generateButton, cleanupButton, cleanupStatus, fileRow);
+        getChildren().addAll(title, addRow, seedRow, scroll, generateButton, cleanupButton, cleanupStatus, selectedLocation, fileRow);
     }
 
     // asks the user for a terrain file to save to or load from; null if they cancel
@@ -144,6 +150,11 @@ public class SettingsPanel extends VBox {
     // shows a short message about the last cleanup under the button
     public void setCleanupStatus(String message) {
         cleanupStatus.setText(message);
+    }
+
+    // shows the tile the user last clicked on the map
+    public void setSelectedLocation(int x, int y) {
+        selectedLocation.setText("Selected tile: (" + x + ", " + y + ")");
     }
 
     // call controller's onAddFeature when "Add feature" is pressed, passing the selected type

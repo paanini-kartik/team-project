@@ -5,11 +5,20 @@ import java.util.Random;
 import com.terrain.entity.model.TerrainMap;
 import com.terrain.entity.model.TileType;
 import com.terrain.entity.model.feature.parameter.CoordinateParameter;
+
 import de.articdive.jnoise.pipeline.JNoise;
 
 public class ForestFeature extends Feature implements BlobShaped {
     private final BlobParameters blobParameters = createBlobParameters(); // implements BlobShaped so needs these too
-    private final CoordinateParameter location = coordinate("Location", 128, 128);
+    private final CoordinateParameter location;
+
+    public ForestFeature(int x, int y) {
+        this.location = coordinate("Location", x, y);
+    }
+
+    public ForestFeature() {
+        this.location = coordinate("Location", 0, 0);
+    }
 
     @Override
     public String getName() {

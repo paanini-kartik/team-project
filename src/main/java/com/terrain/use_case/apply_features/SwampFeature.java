@@ -10,7 +10,15 @@ import de.articdive.jnoise.pipeline.JNoise;
 
 public class SwampFeature extends Feature implements BlobShaped {
     private final BlobParameters blobParameters = createBlobParameters(); // implements BlobShaped so needs these too
-    private final CoordinateParameter location = coordinate("Location", 128, 128);
+    private final CoordinateParameter location;
+
+    public SwampFeature(int x, int y) {
+        this.location = coordinate("Location", x, y);
+    }
+
+    public SwampFeature() {
+        this.location = coordinate("Location", 0, 0);
+    }
 
     @Override
     public String getName() {

@@ -13,8 +13,8 @@ public class GenerationSettings {
     public final List<Feature> features = new ArrayList<>();
 
     // Backs the "new feature" button.
-    public Feature addFeature(FeatureType type) {
-        Feature feature = type.create();
+    public Feature addFeature(FeatureType type, int x, int y) {
+        Feature feature = type.create(x, y);
         features.add(feature);
         return feature;
     }

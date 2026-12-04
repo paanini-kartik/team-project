@@ -11,9 +11,10 @@ public class ApplyFeaturesInteractor implements ApplyFeaturesInputBoundary {
     }
 
     @Override
-    public void addFeature(FeatureType type) {
-        Feature feature = settings.addFeature(type); // just pass type
+    public void addFeature(FeatureType type, int x, int y) {
+        Feature feature = settings.addFeature(type, x, y); // just pass type
         feature.setMapSize(settings.world.mapWidth(), settings.world.mapHeight());
+        feature.setPosition(x, y);
         presenter.prepareFeatureAddedView(new ApplyFeaturesOutputData(feature));
     }
 

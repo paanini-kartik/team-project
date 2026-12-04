@@ -1,6 +1,9 @@
 package com.terrain.view;
 
+import java.util.function.BiConsumer;
+
 import com.terrain.interface_adapter.ColorPalette;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.Canvas;
@@ -17,11 +20,16 @@ public class MapView extends StackPane {
     private static final double ZOOM_RATE = 0.0015;
     private static final double MIN_ZOOM = 0.01;
     private static final double MAX_ZOOM = 100;
+    private static final double CLICK_THRESHOLD = 4.0;
 
     private final Canvas canvas;
     private boolean fitPending; // whether the canvas needs to be fit to the view
     private double fitScale; // the scale factor for fitting
     private Point2D dragPosition; // position of the mouse during dragging
+    private Point2D pressPosition; // where the press started (scene coords)
+    private int selectedX = -1;
+    private int selectedY = -1;
+    private BiConsumer<Integer, Integer> onTileSelected;
 
     public MapView() {
         canvas = new Canvas();
@@ -135,6 +143,7 @@ public class MapView extends StackPane {
     private void startDrag(MouseEvent event) {
         if (!fitPending && fitScale > 0 && event.getButton() == MouseButton.PRIMARY) {
             dragPosition = sceneToLocal(event.getSceneX(), event.getSceneY());
+            pressPosition = new Point2D(event.getSceneX(), event.getSceneY());
             event.consume(); // stop event from propagating
         }
     }
@@ -157,9 +166,48 @@ public class MapView extends StackPane {
     // ends dragging the canvas
     private void endDrag(MouseEvent event) {
         if (event.getButton() == MouseButton.PRIMARY) {
+            boolean wasClick = pressPosition != null
+                    && pressPosition.distance(event.getSceneX(), event.getSceneY()) < CLICK_THRESHOLD;
+            if (wasClick) {
+                handleClick(event);
+            }
             dragPosition = null;
-            event.consume(); // stop event from propagating
+            pressPosition = null;   // <-- clear it
+            event.consume();
         }
+    }
+
+    private void handleClick(MouseEvent event) {
+        // Convert scene → canvas-local. The canvas is scaled and translated,
+        // so this accounts for zoom and pan. Since the canvas is sized
+        // 1 px per tile, canvas-local coords ARE tile coords.
+        Point2D local = canvas.sceneToLocal(event.getSceneX(), event.getSceneY());
+        int tileX = (int) Math.floor(local.getX());
+        int tileY = (int) Math.floor(local.getY());
+
+        // Ignore clicks in the letterbox area (canvas centered but smaller than view)
+        // or before a map is loaded.
+        if (tileX < 0 || tileY < 0
+                || tileX >= canvas.getWidth() || tileY >= canvas.getHeight()) {
+            return;
+        }
+
+        // Selection state + marker
+        setSelectedTile(tileX, tileY);
+
+        // Notify listener (wired up by MainView)
+        if (onTileSelected != null) {
+            onTileSelected.accept(tileX, tileY);
+        }
+    }
+
+    public void setOnTileSelected(BiConsumer<Integer, Integer> handler) {
+        this.onTileSelected = handler;
+    }
+
+    public void setSelectedTile(int x, int y) {
+        selectedX = x;
+        selectedY = y;
     }
 
     // overrides StackPane's layoutChildren to fit the canvas to the view and center it

@@ -146,6 +146,7 @@ public class TerrainBinaryStorage implements DataAccessInterface {
                     case "Forest" -> new ForestFeature();
                     case "Desert" -> new DesertFeature();
                     case "Lake" -> new LakeFeature();
+                    case "Swamp" -> new SwampFeature();
                     default -> throw new IOException("Unknown feature: " + name);
                 };
 
