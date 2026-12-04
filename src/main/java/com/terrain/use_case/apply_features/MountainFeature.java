@@ -10,8 +10,16 @@ import de.articdive.jnoise.pipeline.JNoise;
 
 public class MountainFeature extends Feature implements MountainNoise {
     private final NumberParameter height = number("Height", 100, 1, 1000);
-    private final CoordinateParameter location = coordinate("Location", 0, 0);
+    private final CoordinateParameter location;
     private final BlobParameters blobParameters = createBlobParameters(); 
+
+    public MountainFeature(int x, int y) {
+        this.location = coordinate("Location", x, y);
+    }
+
+    public MountainFeature() {
+        this.location = coordinate("Location", 0, 0);
+    }
 
     @Override
     public String getName() {

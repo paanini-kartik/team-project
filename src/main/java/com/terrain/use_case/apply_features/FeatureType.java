@@ -1,6 +1,6 @@
 package com.terrain.use_case.apply_features;
 
-import java.util.function.Supplier;
+import java.util.function.BiFunction;
 
 // The list of available features, used to fill the dropdown and to create new instances.
 public enum FeatureType {
@@ -18,13 +18,13 @@ public enum FeatureType {
     // We would use it like: `Feature mountain = FeatureType.MOUNTAIN.create()` to create a new instance of the
     // MountainFeature.
 
-    private final Supplier<Feature> factory;
+    private final BiFunction<Integer, Integer, Feature> factory;
 
-    FeatureType(Supplier<Feature> factory) {
+    FeatureType(BiFunction<Integer, Integer, Feature> factory) {
         this.factory = factory;
     }
 
-    public Feature create() {
-        return factory.get();
+    public Feature create(int x, int y) {
+        return factory.apply(x, y);
     }
 }

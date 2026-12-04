@@ -52,8 +52,6 @@ public class MainView extends SplitPane {
             }
         });
 
-        mapView.setOnTileSelected((x, y) -> settingsPanel.setSelectedLocation(x, y));
-
         // implicit SplitPane.getItems() ...
         getItems().addAll(settingsPanel, mapView);
         setDividerPositions(0.25);

@@ -12,6 +12,8 @@ import com.terrain.entity.model.feature.parameter.ParameterSet;
 // then add it to FeatureType.
 public abstract class Feature extends ParameterSet {
     public abstract String getName();
+    private int x = -1;
+    private int y = -1;
 
     // a feature that implements BlobShaped will use these parameters as well
     protected final BlobParameters createBlobParameters() {
@@ -35,5 +37,18 @@ public abstract class Feature extends ParameterSet {
 
     public static double getDistance(double x1, double y1, double x2, double y2) {
         return Math.sqrt(Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2));
+    }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getX() { 
+        return x; 
+    }
+
+    public int getY() { 
+        return y; 
     }
 }
