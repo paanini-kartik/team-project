@@ -39,16 +39,39 @@ Terrain Generator is an application which allows for people who want to generate
 - Extensions:
   - The feature's position is not set beforehand
     - Feature is placed at (0, 0)
-### Save maps into .tmap file and load them with no loss in information
+### Use case 3: Save maps (lead: Sicheng)
+- Name: Save maps
+- Primary actor: User who wants to edit multiple maps
+- Preconditions: A base terrain already exists
+- Trigger: When the "Save" button is pressed
+- Success outcome: A file with all the information needed to reproduce the map is saved on the user's computer
+- Main success scenario:
+  - The user clicks on "Save"
+  - A pop-up asks what the user wants to name the file, and where to save it
+  - A file gets saved to that address
+- Extensions:
+  - If save failed, alerts user with error message
+### Use case 4: Load maps (lead: Sicheng)
+- Name: Load maps
+- Primary actor: User who wants to edit multiple maps
+- Preconditions: A .tmap file is on the user's computer
+- Trigger: When the "Load" button is pressed
+- Success outcome: A map is generated based on the .tmap file the user selects
+- Main success scenario:
+  - The user clicks on "Load"
+  - A pop-up asks what the user what file to load, filtered by .tmap
+  - The map gets updated so that, upon "Generate" being clicked, the map displayed is the map the user loaded
+- Extensions:
+  - If load failed, alerts user with error message
 (Add additional use cases as needed.)
 ---
 ## Minimal Viable Product (MVP)
-| Team Member | MVP Use Case        |
-|-------------|---------------------|
-| Paanini     | Terrain Cleanup (1) |
-| Jonah       | Transform tiles (2) |
-| Sicheng     | Save/Load Maps (3)  |
-| Sicheng     | Seed editing (4)    |
+| Team Member | MVP Use Case              |
+|-------------|---------------------------|
+| Paanini     | Terrain Cleanup (1)       |
+| Jonah       | Add a terrain feature (2) |
+| Sicheng     | Save/Load Maps (3, 4)     |
+| Sicheng     | Seed editing (5)          |
 ---
 ## Entities
 ### TerrainMap: matrix of tiles to be displayed
