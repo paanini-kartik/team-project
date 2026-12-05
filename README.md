@@ -63,6 +63,18 @@ Terrain Generator is an application which allows for people who want to generate
   - The map gets updated so that, upon "Generate" being clicked, the map displayed is the map the user loaded
 - Extensions:
   - If load failed, alerts user with error message
+### Use case 5: Set seed (lead: Sicheng)
+- Name: Set seed
+- Primary actor: Any user
+- Preconditions: Input seed is an integer with 19 digits or lower
+- Trigger: When the seed textbox is edited, or when the randomize button is pressed
+- Success outcome: The map's seed is changed to what the user inputted, or a new random value
+- Main success scenario:
+  - The user types a new number in the t
+  - A pop-up asks what the user what file to load, filtered by .tmap
+  - The map gets updated so that, upon "Generate" being clicked, the map displayed is the map the user loaded
+- Extensions:
+  - If load failed, alerts user with error message
 (Add additional use cases as needed.)
 ---
 ## Minimal Viable Product (MVP)

@@ -83,7 +83,7 @@ public class SettingsPanel extends VBox {
         HBox addRow = new HBox(8, addButton, typeDropdown);
 
         seedField.setTextFormatter(new TextFormatter<String>(change ->
-                change.getControlNewText().matches("-?\\d{0,19}") ? change : null));
+                change.getControlNewText().matches("\\d{0,19}") ? change : null));
         seedField.setPromptText("Seed");
 
         seedField.textProperty().addListener((obs, oldText, newText) -> {
