@@ -6,8 +6,6 @@ import com.terrain.entity.model.TerrainMap;
 import com.terrain.entity.model.TileType;
 import com.terrain.entity.model.feature.parameter.CoordinateParameter;
 
-import de.articdive.jnoise.pipeline.JNoise;
-
 public class LakeFeature extends Feature implements BlobShaped {
     private final BlobParameters blobParameters = createBlobParameters(); // implements BlobShaped so needs these too
     private final CoordinateParameter location;
@@ -35,14 +33,10 @@ public class LakeFeature extends Feature implements BlobShaped {
         double radius = blobParameters.radius.getValue();
         double noiseAmplitude = blobParameters.noiseAmplitude.getValue() * 0.2;
         double noiseScale = blobParameters.noiseScale.getValue();
-        JNoise noise = noise(random);
+        double BLOB_INTENSITY = 0.2;
 
-        for (int x = 0; x < map.getWidth(); x++) {
-            for (int y = 0; y < map.getHeight(); y++) {
-                if (isInBlob(x, y, location.getX(), location.getY(), radius, noiseAmplitude, noiseScale, noise)) {
-                    map.getTile(x, y).setType(TileType.WATER);
-                }
-            }
-        }
+        ApplyContext applyContext = new ApplyContext(new BlobApplyStrategy());
+
+        applyContext.useStrategy(radius, location.getX(), location.getY(), map, noiseAmplitude * BLOB_INTENSITY, noiseScale, random, TileType.WATER, 0);
     }
 }

@@ -1,10 +1,10 @@
 package com.terrain.use_case.apply_features;
 
+import java.util.Random;
+
 import de.articdive.jnoise.core.api.functions.Interpolation;
 import de.articdive.jnoise.generators.noise_parameters.fade_functions.FadeFunction;
 import de.articdive.jnoise.pipeline.JNoise;
-
-import java.util.Random;
 
 // A feature with per-instance blob parameters. Tile generation will be defined separately.
 public interface BlobShaped {
@@ -33,5 +33,4 @@ public interface BlobShaped {
     private static double cone(double x, double y, double r) {
         return - Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2)) + r;
     }
-
 }

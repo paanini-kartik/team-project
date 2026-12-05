@@ -19,10 +19,10 @@ public interface MountainNoise {
         return noiseValue + cone(dx, dy, radius) > 0; // noise - cone > 0 means inside the blob
     }
         
-    default JNoise octavedNoise(Random random) {
+    default JNoise octavedNoise(Random random, double scale) {
         JNoise multiFreqNoise = JNoise.newBuilder()
                 .perlin(random.nextInt() * 17, Interpolation.COSINE, FadeFunction.QUINTIC_POLY)
-                .scale(0.02) // Starting (lowest) frequency
+                .scale(scale) // Starting (lowest) frequency
                 .octavate(
                     3,                  // Octaves: number of frequency layers to combine
                     0.5,                // Persistence: how much amplitude each higher frequency keeps

@@ -3,10 +3,9 @@ package com.terrain.use_case.apply_features;
 import java.util.Random;
 
 import com.terrain.entity.model.TerrainMap;
+import com.terrain.entity.model.TileType;
 import com.terrain.entity.model.feature.parameter.CoordinateParameter;
 import com.terrain.entity.model.feature.parameter.NumberParameter;
-
-import de.articdive.jnoise.pipeline.JNoise;
 
 public class MountainFeature extends Feature implements MountainNoise {
     private final NumberParameter height = number("Height", 100, 1, 1000);
@@ -38,22 +37,10 @@ public class MountainFeature extends Feature implements MountainNoise {
         double radius = blobParameters.radius.getValue();
         double noiseAmplitude = blobParameters.noiseAmplitude.getValue() * 0.5;
         double noiseScale = blobParameters.noiseScale.getValue();
-        JNoise noise = octavedNoise(random);
+        double BLOB_INTENSITY = 1.0;
 
-        // TODO: raise elevation around the peak using octaves
-        for (int x = 0; x < map.getWidth(); x++) {
-            for (int y = 0; y < map.getHeight(); y++) {
-                if (distance(x, y, location.getX(), location.getY()) < radius) {
-                    double noiseValue = noise.evaluateNoise(x, y);
-                    double distance = distance(x, y, location.getX(), location.getY());
-                    double reductionFactor = (1 - distance / radius);
-                    map.getTile(x, y).increaseElevation((noiseValue + 1) * h * reductionFactor);
-                }
-            }
-        }
-    }
+        ApplyContext applyContext = new ApplyContext(new MountainApplyStrategy());
 
-    public double distance(double x1, double y1, double x2, double y2) {
-        return Math.sqrt(Math.pow((x1 - x2), 2) + Math.pow((y1- y2), 2));
+        applyContext.useStrategy(radius, location.getX(), location.getY(), map, noiseAmplitude * BLOB_INTENSITY, noiseScale, random, TileType.GRASS, h);
     }
 }
