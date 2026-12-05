@@ -7,6 +7,7 @@ import java.util.List;
 // with number()/coordinate()/bool() registers it automatically, in declaration order, so none can be forgotten.
 public abstract class ParameterSet {
     private final List<Parameter> parameters = new ArrayList<>();
+    private final List<Runnable> changeListeners = new ArrayList<>();
 
     public List<Parameter> getParameters() {
         return parameters;
@@ -27,6 +28,7 @@ public abstract class ParameterSet {
     // adds the parameter to the list and returns it, so the caller can keep a reference to it.
     private <P extends Parameter> P add(P parameter) {
         parameters.add(parameter);
+        parameter.addChangeListener(this::fireChanged);
         return parameter;
     }
 
@@ -44,5 +46,19 @@ public abstract class ParameterSet {
                 }
             }
         }
+    }
+
+    // Observer code
+    public void addChangeListener(Runnable listener) {
+        changeListeners.add(listener);
+    }
+
+    public void removeChangeListener(Runnable listener) {
+        changeListeners.remove(listener);
+    }
+
+    // public so the view layer can trigger it (Option B below)
+    public void fireChanged() {
+        for (Runnable r : changeListeners) r.run();
     }
 }

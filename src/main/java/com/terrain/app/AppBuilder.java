@@ -16,6 +16,7 @@ import com.terrain.interface_adapter.terrain_cleanup.TerrainCleanupController;
 import com.terrain.interface_adapter.terrain_cleanup.TerrainCleanupPresenter;
 import com.terrain.interface_adapter.terrain_cleanup.TerrainCleanupViewModel;
 import com.terrain.use_case.apply_features.ApplyFeaturesInteractor;
+import com.terrain.use_case.apply_features.Feature;
 import com.terrain.use_case.apply_features.GenerationSettings;
 import com.terrain.use_case.generate_terrain.GenerateTerrainInteractor;
 import com.terrain.use_case.save_data.SaveDataInteractor;
@@ -25,7 +26,8 @@ import com.terrain.view.MainView;
 import com.terrain.view.MapView;
 import com.terrain.view.SettingsPanel;
 
-import javafx.scene.control.Alert;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 // creates every object in the app and connects them.
 public class AppBuilder {
@@ -70,6 +72,8 @@ public class AppBuilder {
         GenerateTerrainInteractor generateInteractor = new GenerateTerrainInteractor(currentTerrain, generatePresenter);
         GenerateTerrainController generateController = new GenerateTerrainController(generateInteractor, settings);
         settingsPanel.setOnGenerate(generateController::execute);
+        PauseTransition debounce = new PauseTransition(Duration.millis(150));
+        debounce.setOnFinished(e -> generateController.execute());
 
         // create the save data use case and connect it to the view
         TerrainBinaryStorage dataAccess = new TerrainBinaryStorage();
@@ -79,6 +83,15 @@ public class AppBuilder {
         SaveDataController saveDataController = new SaveDataController(saveDataInteractor, settings);
         settingsPanel.setOnSave(saveDataController::onSave);
         settingsPanel.setOnLoad(saveDataController::onLoad);
+
+        // make features observable
+        saveDataViewModel.addPropertyChangeListener(evt -> {
+            if (SaveDataViewModel.LOADED.equals(evt.getPropertyName())) {
+                for (Feature f : settings.features) {
+                    f.addChangeListener(() -> debounce.playFromStart());
+                }
+            }
+        });
 
         // create the set seed use case and connect it to the view
         settingsPanel.setSeed(settings.seed);
@@ -93,6 +106,14 @@ public class AppBuilder {
         TerrainCleanupController cleanupController = new TerrainCleanupController(cleanupInteractor);
         settingsPanel.setOnCleanup(() -> cleanupController.execute(
                 settings.world.seaLevel.getValue(), TREE_LINE, SNOW_LINE));
+
+        // Subscribe newly added features to the observer
+        settingsPanel.setOnAddFeature(type -> {
+            int x = selected[0] < 0 ? 0 : selected[0];
+            int y = selected[1] < 0 ? 0 : selected[1];
+            Feature feature = applyFeaturesController.onNewFeature(type, x, y);
+            feature.addChangeListener(() -> debounce.playFromStart());
+        });
 
         // returns the main view to main, which will display it in a window
         return new MainView(settingsPanel, mapView, cleanupViewModel, saveDataViewModel,
