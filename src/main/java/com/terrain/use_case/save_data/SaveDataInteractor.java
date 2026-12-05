@@ -25,7 +25,7 @@ public class SaveDataInteractor implements SaveDataInputBoundary{
             dataAccess.save(settings, file);
             saveDataPresenter.prepareSaveView("File saved successfully");
         } catch (IOException e) {
-            saveDataPresenter.prepareSaveView("Error while saving TerrainMap: " + e.getMessage());
+            saveDataPresenter.prepareSaveView("Error while saving terrain map: " + e.getMessage());
         }
     }
 
@@ -36,7 +36,7 @@ public class SaveDataInteractor implements SaveDataInputBoundary{
             oldSettings.replaceWith(loaded);
             saveDataPresenter.prepareLoadView("File loaded successfully");
         } catch (IOException e) {
-            saveDataPresenter.prepareLoadView("Error while loading TerrainMap: " + e.getMessage());
+            saveDataPresenter.prepareLoadView("Error while loading terrain map: " + e.getMessage());
         }
     }
 }
