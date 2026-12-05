@@ -22,8 +22,12 @@ public final class CoordinateParameter extends Parameter {
     }
 
     public void set(double x, double y) {
+        if (this.x == x && this.y == y){
+            return;
+        }
         this.x = Math.clamp(x, 0, maxX);
         this.y = Math.clamp(y, 0, maxY);
+        fireChanged();
     }
 
     // Coordinates are indices of a tile, so the largest valid coordinate is dimension - 1.

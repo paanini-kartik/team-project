@@ -17,6 +17,10 @@ public final class NumberParameter extends Parameter {
     }
 
     public void setValue(double value) {
+        if (this.value == value){
+            return;
+        }
         this.value = Math.clamp(value, min, max);
+        fireChanged();
     }
 }

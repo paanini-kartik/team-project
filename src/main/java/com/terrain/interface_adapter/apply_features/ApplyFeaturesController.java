@@ -12,8 +12,8 @@ public class ApplyFeaturesController {
     }
 
     // "Add feature" button.
-    public void onNewFeature(FeatureType type, int x, int y) {
-        applyFeaturesInteractor.addFeature(type, x, y);
+    public Feature onNewFeature(FeatureType type, int x, int y) {
+        return applyFeaturesInteractor.addFeature(type, x, y);
     }
 
     public void onRemoveFeature(Feature feature) {
