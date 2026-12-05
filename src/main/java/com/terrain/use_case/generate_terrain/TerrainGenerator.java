@@ -17,7 +17,8 @@ public class TerrainGenerator {
 
     // Same settings and seed always produce the same map.
     public void generate(GenerationSettings settings) {
-        TerrainMap map = new TerrainMap(settings.world.mapWidth(), settings.world.mapHeight());
+        TerrainMap map = TerrainMap.getInstance();
+        map.resize(settings.world.mapWidth(), settings.world.mapHeight());
 
         long seed = settings.seed;
         int w = settings.world.mapWidth();

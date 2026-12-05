@@ -85,7 +85,7 @@ Terrain Generator is an application which allows for people who want to generate
 | Sicheng     | Seed editing (5)          |
 ---
 ## Entities
-### TerrainMap: matrix of tiles to be displayed
+### TerrainMap: Singleton, matrix of tiles to be displayed
 ### TerrainRules: rules for terrain clean-up, i.e. to ensure no unrealistic terrain is generated
 ### Tile: basic characteristics of tiles to be displayed
 ### TileType: enum of different types of tiles

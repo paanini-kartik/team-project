@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
+import java.util.random.RandomGenerator;
 
 import com.terrain.entity.model.WorldSetting;
 import com.terrain.use_case.apply_features.Feature;
@@ -83,7 +84,7 @@ public class SettingsPanel extends VBox {
         HBox addRow = new HBox(8, addButton, typeDropdown);
 
         seedField.setTextFormatter(new TextFormatter<String>(change ->
-                change.getControlNewText().matches("\\d{0,19}") ? change : null));
+                change.getControlNewText().matches("-?\\d{0,19}") ? change : null));
         seedField.setPromptText("Seed");
 
         seedField.textProperty().addListener((obs, oldText, newText) -> {
@@ -95,7 +96,7 @@ public class SettingsPanel extends VBox {
         });
 
         Button randomButton = new Button("🎲");
-        randomButton.setOnAction(e -> setSeed(new Random().nextLong(1_000_000_000_000_000_000L)));
+        randomButton.setOnAction(e -> setSeed(RandomGenerator.getDefault().nextLong()));
 
         HBox seedRow = new HBox(8, new Label("Seed"), seedField, randomButton);
         HBox.setHgrow(seedField, Priority.ALWAYS);

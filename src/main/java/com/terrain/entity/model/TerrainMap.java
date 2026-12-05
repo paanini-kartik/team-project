@@ -1,19 +1,29 @@
 package com.terrain.entity.model;
 
 public class TerrainMap {
-    private final int width;
-    private final int height;
+    private static TerrainMap instance;
+    private int width;
+    private int height;
     private double maxElevation;
     private double minElevation;
-    private final Tile[][] tiles;
+    private Tile[][] tiles;
 
-    public TerrainMap(int width, int height) {
+    public static TerrainMap getInstance() {
+        if (instance == null) {
+            instance = new TerrainMap();
+        }
+        return instance;
+    }
+
+    private TerrainMap() {
+        // starts empty
+    }
+
+    // called at the start of each generation
+    public void resize(int width, int height) {
         this.width = width;
         this.height = height;
-
-        // Initialize the tiles array with default Tile objects
-        tiles = new Tile[width][height];
-
+        this.tiles = new Tile[width][height];
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 tiles[x][y] = new Tile();
@@ -40,24 +50,5 @@ public class TerrainMap {
         return height;
     }
 
-    // finds the min and max elevation values in the map, for use in color mapping
-    public void getElevationBounds() {
-        maxElevation = 0;
-        minElevation = 0;
-        for(int x = 0; x < width; x++) {
-            for(int y = 0; y < height; y++) {
-                double elevation = tiles[x][y].getElevation();
-                if (x == 0 && y == 0) {
-                    maxElevation = elevation;
-                    minElevation = elevation;
-                }
-                if(elevation > maxElevation) {
-                    maxElevation = elevation;
-                }
-                if(elevation < minElevation) {
-                    minElevation = elevation;
-                }
-            }
-        }
-    }
+    // deleted getElevationBounds() as it was unused
 }
