@@ -8,5 +8,7 @@ public enum TileType {
     SAND,
     SNOW,
     FOREST,
-    SWAMP
+    SWAMP,
+    MESA,
+    PALEGRASS
 }

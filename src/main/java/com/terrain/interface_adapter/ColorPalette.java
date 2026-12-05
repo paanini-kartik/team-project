@@ -1,5 +1,6 @@
 package com.terrain.interface_adapter;
 
+import com.terrain.interface_adapter.ColorPalette.Rgb;
 
 // utility class for mapping tile types and elevations to colors
 public final class ColorPalette {
@@ -49,6 +50,8 @@ public final class ColorPalette {
             case "SNOW" -> new Rgb(1.0, 1.0, 1.0);
             case "FOREST" -> new Rgb(0.0, 0.2 + 0.5 * t, 0.0);
             case "SWAMP" -> new Rgb(0.0, 0.2 + 0.4 * t, 0.3);
+            case "MESA" -> new Rgb(0.5 + 0.2 * t, 0.25, 0.0);
+            case "PALEGRASS" -> new Rgb(0.4, 0.5 + 0.3 * t, 0.1);
             default -> throw new IllegalArgumentException("Unknown tile type: " + tileType);
         };
     }
