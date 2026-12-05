@@ -41,7 +41,7 @@ public class RiverFeature extends Feature {
         double wb = wobble.getValue();
         int[] start = {startX, startY};
         int[] end = {endX, endY};
-        Path path = new Path(start, end, wd);
+        RiverPath path = new RiverPath(start, end, wd);
         List<int[]> riverPath = path.generate(random, map, p, wb);
 
         for (int[] coordinate : riverPath) {

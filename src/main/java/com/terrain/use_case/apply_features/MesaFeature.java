@@ -31,7 +31,7 @@ public class MesaFeature extends Feature implements BlobShaped {
     @Override
     public void apply(TerrainMap map, Random random) {
         double radius = blobParameters.radius.getValue();
-        double noiseAmplitude = blobParameters.noiseAmplitude.getValue() * 0.5;
+        double noiseAmplitude = blobParameters.noiseAmplitude.getValue();
         double noiseScale = blobParameters.noiseScale.getValue();
         double BLOB_INTENSITY = 0.5;
 

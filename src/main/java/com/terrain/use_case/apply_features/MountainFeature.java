@@ -7,7 +7,7 @@ import com.terrain.entity.model.TileType;
 import com.terrain.entity.model.feature.parameter.CoordinateParameter;
 import com.terrain.entity.model.feature.parameter.NumberParameter;
 
-public class MountainFeature extends Feature implements MountainNoise {
+public class MountainFeature extends Feature implements BlobShaped {
     private final NumberParameter height = number("Height", 100, 1, 1000);
     private final CoordinateParameter location;
     private final BlobParameters blobParameters = createBlobParameters(); 
@@ -35,7 +35,7 @@ public class MountainFeature extends Feature implements MountainNoise {
         // this is how the parameters are accessed
         double h = height.getValue();
         double radius = blobParameters.radius.getValue();
-        double noiseAmplitude = blobParameters.noiseAmplitude.getValue() * 0.5;
+        double noiseAmplitude = blobParameters.noiseAmplitude.getValue();
         double noiseScale = blobParameters.noiseScale.getValue();
         double BLOB_INTENSITY = 1.0;
 
