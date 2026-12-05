@@ -9,7 +9,9 @@ public enum FeatureType {
     FOREST(ForestFeature::new),
     DESERT(DesertFeature::new),
     LAKE(LakeFeature::new),
-    SWAMP(SwampFeature::new);
+    SWAMP(SwampFeature::new),
+    MESA(MesaFeature::new),
+    SAVANNAH(SavannahFeature::new);
     // `MountainFeature::new` is a shortcut for `() -> new MountainFeature()`, which just makes a new instance of the
     // feature. This is a "factory" that we can call to create new instances of the feature. We do this so that we can
     // have a kind of dropdown menu of features, and we can add new features without having to change the code that
