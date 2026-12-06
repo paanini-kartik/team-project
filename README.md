@@ -23,7 +23,20 @@ Terrain Generator is an application which allows for people who want to generate
 (Add additional user stories as needed.)
 ---
 ## Use Cases
-### Use Case 1
+### Use Case 1: Terrain cleanup (lead: Paanini)
+- Name: Terrain cleanup
+- Primary actor: User who values realism
+- Preconditions: A terrain has been generated
+- Trigger: When the "Clean up" button is pressed
+- Success outcome: Every tile has one final, realistic type, and the cleaned-up map is displayed with a summary of what was changed
+- Main success scenario:
+  - The user clicks "Clean up"
+  - Low-lying tiles become water, high tiles become stone or snow, and trees in water or above the tree line are removed
+  - Other features the user added are kept; remaining tiles become sand or grass based on elevation
+  - The cleaned-up map is displayed with a summary of the trees removed
+- Extensions:
+  - No terrain has been generated yet
+    - Alerts user with an error message asking them to generate a terrain first
 ### Use Case 2: Adding terrain features (lead: Jonah)
 - Name: Add a terrain feature
 - Primary actor: Environmental architect
