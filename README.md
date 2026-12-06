@@ -79,11 +79,11 @@ Terrain Generator is an application which allows for people who want to generate
 ### Use case 5: Set seed (lead: Sicheng)
 - Name: Set seed
 - Primary actor: Any user
-- Preconditions: Input seed is an natural number with 19 digits or lower
+- Preconditions: Input seed is a natural number with 19 digits or lower
 - Trigger: When the seed textbox is edited, or when the randomize button is pressed
 - Success outcome: The map's seed is changed to what the user inputted, or a new random value
 - Main success scenario:
-  - The user types a new number in the the seed textbox, or clicks the randomize button
+  - The user types a new number in the seed textbox, or clicks the randomize button
   - The textbox ensures new seed is no longer than 19 digits and only numbers
   - If randomize is clicked, new random seed is generated
   - New seed gets saved
