@@ -7,12 +7,12 @@ import java.util.Random;
 import com.terrain.entity.model.TerrainMap;
 
 
-public class Path {
+public class RiverPath {
     private final int[] start;
     private final int[] end;
     private int width;
 
-    public Path(int[] start, int[] end, int width) {
+    public RiverPath(int[] start, int[] end, int width) {
         this.start = start;
         this.end = end;
         this.width = width;
