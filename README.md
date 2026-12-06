@@ -100,16 +100,23 @@ Terrain Generator is an application which allows for people who want to generate
 
 API Name: JavaFX
 
-Documentation: [Link]
+Documentation: https://openjfx.io/javadoc/27/
 
-How it is used in the program:
+How it is used in the program: Used for the UI, as well as displaying the tiles of the terrain map using Canvas 
+(darwin pls elaborate).
 
 ---
 ## Design Diagrams
 ### UML Class Diagram
 ### Sequence Diagrams
----
+
 ## How to Run
+Click Generate whenever you want to update the map being displayed. To add a feature, select one from the dropdown and
+click the "Add Feature" button. You can specify where the feature will go by clicking on the map to select a tile.
+You can change the parameters of the feature after it is added on the scroll pane. To save or load a map, simply click
+on the respective buttons. If save is clicked, a pop-up will appear asking you the name of the map and where to save it.
+If load is clicked, a pop-up will show your documents filtered by the .tmap file type. The "Clean up" button cleans up
+the terrain to get rid of nonsensical features.
 [Instructions for running the program.]
 
 ---
