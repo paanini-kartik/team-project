@@ -19,7 +19,7 @@ public abstract class Feature extends ParameterSet {
     protected final BlobParameters createBlobParameters() {
         return new BlobParameters(
                 number("Radius", 50, 1, 500),
-                number("Noise Amplitude", 50.0, 0.0, 100.0),
+                number("Noise Amplitude", 50.0, 0.0, 500.0),
                 number("Noise Scale", 30.0, 0.01, 100.0));
     }
 
