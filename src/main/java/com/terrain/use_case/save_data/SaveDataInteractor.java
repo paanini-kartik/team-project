@@ -1,6 +1,5 @@
 package com.terrain.use_case.save_data;
 
-import com.terrain.entity.model.TerrainMap;
 import com.terrain.use_case.apply_features.GenerationSettings;
 
 import java.io.File;
@@ -18,7 +17,6 @@ public class SaveDataInteractor implements SaveDataInputBoundary{
         this.saveDataPresenter = saveDataPresenter;
     }
 
-    // SaveDataInputBoundary methods, called by controller on save/load
     @Override
     public void save(File file) {
         try {
