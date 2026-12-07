@@ -1,4 +1,6 @@
-# Terrain Generator (Working Title)
+# Terrain Generator
+![UML diagram for apply features package](media/terrain-generator-demo.gif)
+
 ## Team Information
 ### Team Members
 - Paanini Kartik
