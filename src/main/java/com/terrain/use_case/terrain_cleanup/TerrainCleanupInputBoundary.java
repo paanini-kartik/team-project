@@ -8,7 +8,7 @@ public interface TerrainCleanupInputBoundary {
     /**
      * Executes the terrain cleanup use case.
      *
-     * @param inputData the input data TODO decide what this specifically includes
+     * @param inputData the input data
      */
     void execute(TerrainCleanupInputData inputData);
 }
