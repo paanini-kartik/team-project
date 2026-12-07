@@ -10,6 +10,8 @@ public class WorldSetting extends ParameterSet {
     public final NumberParameter height = number("Height", 256, 1, 4096);
     public final NumberParameter width = number("Width", 256, 1, 4096);
     public final NumberParameter seaLevel = number("Sea level", 50, 0, 1000);
+    public final NumberParameter treeLine = number("Tree line", TerrainRules.DEFAULT_TREE_LINE, 0, 1000);
+    public final NumberParameter snowLine = number("Snow line", TerrainRules.DEFAULT_SNOW_LINE, 0, 1000);
     public final NumberParameter landLevel = number("Land level", 100, 0, 1000);
     public final NumberParameter noiseAmplitude = number("Noise Amplitude", 40, 0, 100);
     public final NumberParameter noiseScale = number("Noise Scale", 30, 0.01, 100);

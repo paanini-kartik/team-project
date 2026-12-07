@@ -37,6 +37,10 @@ Terrain Generator is an application which allows for people who want to generate
 - Extensions:
   - No terrain has been generated yet
     - Alerts user with an error message asking them to generate a terrain first
+  - The tree line is not more than 2 above sea level, so there is no room for trees to grow
+    - Alerts user with an error message saying the tree line must be higher, and the map is not changed
+  - The snow line is below the tree line
+    - Alerts user with an error message saying the snow line cannot be below the tree line, and the map is not changed
 ### Use Case 2: Adding terrain features (lead: Jonah)
 - Name: Add a terrain feature
 - Primary actor: Environmental architect

@@ -12,6 +12,12 @@ public class TerrainRules {
     /** How far above sea level the sand extends. */
     public static final double SAND_HEIGHT = 2.0; // TODO decide if this should be a parameter instead (also need to make sure this stays adjacent to river)
 
+    /** Default tree line, used until the user picks one. */
+    public static final double DEFAULT_TREE_LINE = 170;
+
+    /** Default snow line, used until the user picks one. */
+    public static final double DEFAULT_SNOW_LINE = 195;
+
     private final double seaLevel;
     private final double treeLine;
     private final double snowLine;

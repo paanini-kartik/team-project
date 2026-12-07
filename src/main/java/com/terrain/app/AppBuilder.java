@@ -31,10 +31,6 @@ import javafx.util.Duration;
 
 // creates every object in the app and connects them.
 public class AppBuilder {
-    // TEMPORARY: no UI inputs for these yet. With the default world settings, land is roughly 60-190 high.
-    private static final double TREE_LINE = 150;
-    private static final double SNOW_LINE = 175;
-
     public MainView build() {
         SettingsPanel settingsPanel = new SettingsPanel();
         MapView mapView = new MapView();
@@ -104,8 +100,8 @@ public class AppBuilder {
         TerrainCleanupPresenter cleanupPresenter = new TerrainCleanupPresenter(cleanupViewModel);
         TerrainCleanupInteractor cleanupInteractor = new TerrainCleanupInteractor(currentTerrain, cleanupPresenter);
         TerrainCleanupController cleanupController = new TerrainCleanupController(cleanupInteractor);
-        settingsPanel.setOnCleanup(() -> cleanupController.execute(
-                settings.world.seaLevel.getValue(), TREE_LINE, SNOW_LINE));
+        settingsPanel.setOnCleanup(() -> cleanupController.execute(settings.world.seaLevel.getValue(),
+                settings.world.treeLine.getValue(), settings.world.snowLine.getValue()));
 
         // Subscribe newly added features to the observer
         settingsPanel.setOnAddFeature(type -> {
