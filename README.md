@@ -20,6 +20,7 @@ Terrain Generator is an application which allows for people who want to generate
 2. As an environmental architect, I want to be able to add custom geographic features and/or biomes (e.g. forests, savannahs, swamps, rivers) to the terrain, so that I can visualize what a terrain looks like when terraformed.
 3. As a user who wants to work on multiple maps at the same time, I would like to be able to save my maps and load them again with the same features and tiles so I can switch between editing my maps.
 4. As a user who wants above-and-beyond customization, I would like to be able to edit the seed, or randomly generate a new one if I'm not happy with the current one.
+
 (Add additional user stories as needed.)
 ---
 ## Use Cases
@@ -91,7 +92,32 @@ Terrain Generator is an application which allows for people who want to generate
   - The textbox ensures new seed is no longer than 19 digits and only numbers
   - If randomize is clicked, new random seed is generated
   - New seed gets saved
-(Add additional use cases as needed.)
+
+### Use case 6: Generate terrain (lead: Darwin)
+- Name: Generate terrain
+- Primary actor: All users
+- Preconditions: The seed and parameters are set to valid values
+- Trigger: When the "Generate" button is pressed
+- Success outcome: The map is updated with the generated terrain
+- Main success scenario:
+  - The user clicks on "Generate"
+  - The terrain is generated based on the current seed and parameters
+  - The map gets updated with the new terrain
+
+
+### Use case 7: Edit generation parameters (lead: Darwin)
+- Name: Edit generation parameters
+- Primary actor: User who wants to customize the terrain generation
+- Preconditions: The user has access to the generation parameters
+- Trigger: When the user edits the generation parameters
+- Success outcome: The generation parameters are updated with the new values
+- Main success scenario:
+  - New features are added to the panel for the user to edit
+  - The user edits the generation parameters (e.g., tree line, radius, etc.)
+  - The generation parameters are updated with the new values
+
+  
+Add additional use cases as needed.)
 ---
 ## Minimal Viable Product (MVP)
 | Team Member | MVP Use Case                      |
@@ -99,7 +125,8 @@ Terrain Generator is an application which allows for people who want to generate
 | Paanini     | Terrain Cleanup (1)               |
 | Jonah       | Add terrain features / biomes (2) |
 | Sicheng     | Save/Load Maps (3, 4)             |
-| Sicheng     | Seed editing (5)                  |
+| Sicheng     | Seed editing (5)              |
+| Darwin     | Generate terrain (6)              |
 ---
 ## Entities
 | Entity | Description |
@@ -120,16 +147,27 @@ Terrain Generator is an application which allows for people who want to generate
 ---
 ## API Usage
 
-API Name: JavaFX
+API Name: JNoise
 
-Documentation: https://openjfx.io/javadoc/27/
+[Documentation](https://github.com/Articdive/JNoise)
 
-How it is used in the program: Used for the UI, as well as displaying the tiles of the terrain map using Canvas 
-(darwin pls elaborate).
+We utilize JNoise here to generate noise for our terrain generation. The noise is used to create realistic terrain features such as mountains, lakes, and forests. The library provides various noise functions that can be used to create different types of terrain, although we primarily use Perlin noise for our terrain generation. This method enables us to control both the amplitude and scale of the noise, allowing for a wide range of terrain features to be generated. The library is also highly customizable, allowing us to adjust the parameters of the noise functions to create unique terrain features.
 
 ---
 ## Design Diagrams
 ### UML Class Diagram
+Apply Features use case
+![UML diagram for apply features package](diagrams/apply_features.png)
+
+Generate Terrain use case
+![UML diagram for generate terrain package](diagrams/generate_terrain.png)
+
+Save/Load use case
+![UML diagram for save/load package](diagrams/save_data.png)
+
+Terrain Cleanup use case
+![UML diagram for terrain cleanup package](diagrams/terrain_cleanup.png)
+
 ### Sequence Diagrams
 
 ## How to Run
