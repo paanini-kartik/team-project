@@ -1,6 +1,5 @@
 package com.terrain.use_case.save_data;
 
-import com.terrain.entity.model.TerrainMap;
 import com.terrain.use_case.apply_features.GenerationSettings;
 
 import java.io.File;
