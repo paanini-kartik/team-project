@@ -1,7 +1,5 @@
 package com.terrain.interface_adapter;
 
-import com.terrain.interface_adapter.ColorPalette.Rgb;
-
 // utility class for mapping tile types and elevations to colors
 public final class ColorPalette {
 

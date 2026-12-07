@@ -5,7 +5,7 @@ import java.util.List;
 
 // A parameter for a feature, which can be a number, a coordinate, or a boolean. This is an abstract class that is
 // sealed to only allow the three subclasses. Because this is sealed, the compiler flags any switch that misses a type.
-public sealed abstract class Parameter permits NumberParameter, CoordinateParameter, BooleanParameter {
+public abstract sealed class Parameter permits NumberParameter, CoordinateParameter, BooleanParameter {
     public final String label;
     private final List<Runnable> listeners = new ArrayList<>();
 
@@ -18,6 +18,8 @@ public sealed abstract class Parameter permits NumberParameter, CoordinateParame
     }
 
     protected void fireChanged() {
-        for (Runnable r : listeners) r.run();
+        for (Runnable r : listeners) {
+            r.run();
+        }
     }
 }

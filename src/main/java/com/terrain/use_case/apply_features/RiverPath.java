@@ -20,8 +20,9 @@ public class RiverPath {
 
     public List<int[]> generate(Random random, TerrainMap map, double pull, double wobble) {
         double x = start[0], y = start[1];
-        double horizon = Math.toRadians(50); // checks whether the path passes an "event horizon" by which point it can't turn back to reach the end
-        double baseAngle = Math.atan2(end[1]-y, end[0]-x); // angle between start and end
+        // checks whether the path passes an "event horizon" by which point it can't turn back to reach the end
+        double horizon = Math.toRadians(50);
+        double baseAngle = Math.atan2(end[1] - y, end[0] - x); // angle between start and end
         double currentAngle = baseAngle;
         ArrayList<int[]> path = new ArrayList<>();
 
@@ -32,7 +33,8 @@ public class RiverPath {
             for (int tries = 0; tries < 50; tries++) {
                 double dangle = pull * normalize(angleTo - currentAngle) + random.nextGaussian() * wobble;
                 if (Math.abs(normalize(currentAngle + dangle - baseAngle)) <= Math.PI / 2 &&
-                        endReachable(x + Math.cos(currentAngle + dangle), y + Math.sin(currentAngle + dangle), baseAngle, horizon)) {
+                        endReachable(x + Math.cos(currentAngle + dangle), y + Math.sin(currentAngle + dangle),
+                                baseAngle, horizon)) {
                     chosen = dangle;
                     break;
                 }

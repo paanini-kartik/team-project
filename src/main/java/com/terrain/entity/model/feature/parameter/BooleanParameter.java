@@ -13,7 +13,7 @@ public final class BooleanParameter extends Parameter {
     }
 
     public void setValue(boolean value) {
-        if (this.value == value){
+        if (this.value == value) {
             return;
         }
         this.value = value;

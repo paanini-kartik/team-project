@@ -7,8 +7,10 @@ package com.terrain.use_case.terrain_cleanup;
 public class TerrainCleanupInputData {
     private final double seaLevel;
     private final double treeLine;
-    private final double snowLine; // This is most likely to be kept, cause it'll be the elevation after which we'll start to add snow
-    private final boolean islandMode; // decides whether water below sea level is ocean or freshwater
+    // This is most likely to be kept, cause it'll be the elevation after which we'll start to add snow
+    private final double snowLine;
+    // decides whether water below sea level is ocean or freshwater
+    private final boolean islandMode;
 
     public TerrainCleanupInputData(double seaLevel, double treeLine, double snowLine, boolean islandMode) {
         this.seaLevel = seaLevel;

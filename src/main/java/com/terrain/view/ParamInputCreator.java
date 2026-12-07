@@ -16,7 +16,7 @@ import com.terrain.entity.model.feature.parameter.Parameter;
 // Builds the editing widgets for a Parameter. Because Parameter is sealed, the compiler flags this switch if a new
 // parameter type is added without a matching editor.
 final class ParamInputCreator {
-    private ParamInputCreator() {}
+    private ParamInputCreator() { }
 
     // onChange runs after the user edits a value (the parameter is already updated).
     static Node create(Parameter parameter, Runnable onChange) {
@@ -38,7 +38,9 @@ final class ParamInputCreator {
         field.setOnAction(e -> apply.run());
         // ...or when the field loses focus, apply the value
         field.focusedProperty().addListener((obs, old, focused) -> {
-            if (!focused) apply.run();
+            if (!focused) {
+                apply.run();
+            }
         });
     }
 

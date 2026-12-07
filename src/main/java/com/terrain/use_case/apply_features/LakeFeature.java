@@ -33,10 +33,11 @@ public class LakeFeature extends Feature implements BlobShaped {
         double radius = blobParameters.radius.getValue();
         double noiseAmplitude = blobParameters.noiseAmplitude.getValue();
         double noiseScale = blobParameters.noiseScale.getValue();
-        double BLOB_INTENSITY = 0.2;
+        double blobIntensity = 0.2;
 
         ApplyContext applyContext = new ApplyContext(new BlobApplyStrategy());
 
-        applyContext.useStrategy(radius, location.getX(), location.getY(), map, noiseAmplitude * BLOB_INTENSITY, noiseScale, random, TileType.WATER, 0);
+        applyContext.useStrategy(radius, location.getX(), location.getY(), map,
+                noiseAmplitude * blobIntensity, noiseScale, random, TileType.WATER, 0);
     }
 }

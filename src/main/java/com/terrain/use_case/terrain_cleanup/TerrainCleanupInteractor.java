@@ -31,7 +31,8 @@ public class TerrainCleanupInteractor implements TerrainCleanupInputBoundary {
                     + " above sea level, or no trees can grow.");
             return;
         }
-        if (inputData.getSnowLine() < inputData.getTreeLine()) { // If the user sets the snowline too low (not specific placement of trees or snow)
+        // If the user sets the snowline too low (not specific placement of trees or snow)
+        if (inputData.getSnowLine() < inputData.getTreeLine()) {
             presenter.prepareFailView("The snow line cannot be below the tree line.");
             return;
         }

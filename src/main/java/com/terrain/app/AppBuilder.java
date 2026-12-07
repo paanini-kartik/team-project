@@ -29,12 +29,14 @@ import com.terrain.view.SettingsPanel;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 
+import java.util.List;
+
 // creates every object in the app and connects them.
 public class AppBuilder {
     public MainView build() {
         SettingsPanel settingsPanel = new SettingsPanel();
         MapView mapView = new MapView();
-        int[] selected = { -1, -1 };
+        int[] selected = {-1, -1};
 
         mapView.setOnTileSelected((x, y) -> {
             selected[0] = x;
@@ -74,15 +76,17 @@ public class AppBuilder {
         // create the save data use case and connect it to the view
         TerrainBinaryStorage dataAccess = new TerrainBinaryStorage();
         SaveDataViewModel saveDataViewModel = new SaveDataViewModel();
-        SaveDataPresenter saveDataPresenter = new SaveDataPresenter(saveDataViewModel, settings);
+        SaveDataPresenter saveDataPresenter = new SaveDataPresenter(saveDataViewModel);
         SaveDataInteractor saveDataInteractor = new SaveDataInteractor(dataAccess, settings, saveDataPresenter);
         SaveDataController saveDataController = new SaveDataController(saveDataInteractor, settings);
         settingsPanel.setOnSave(saveDataController::onSave);
         settingsPanel.setOnLoad(saveDataController::onLoad);
 
-        // make features observable
+        // refresh the settings panel after a load and make the loaded features observable
         saveDataViewModel.addPropertyChangeListener(evt -> {
             if (SaveDataViewModel.LOADED.equals(evt.getPropertyName())) {
+                settingsPanel.refresh(settings.world, List.copyOf(settings.features));
+                settingsPanel.setSeed(settings.seed);
                 for (Feature f : settings.features) {
                     f.addChangeListener(() -> debounce.playFromStart());
                 }

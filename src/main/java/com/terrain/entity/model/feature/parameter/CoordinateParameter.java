@@ -22,7 +22,7 @@ public final class CoordinateParameter extends Parameter {
     }
 
     public void set(double x, double y) {
-        if (this.x == x && this.y == y){
+        if (this.x == x && this.y == y) {
             return;
         }
         this.x = Math.clamp(x, 0, maxX);

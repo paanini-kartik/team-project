@@ -39,7 +39,8 @@ public abstract class ParameterSet {
                     switch (mine) {
                         case NumberParameter t when saved instanceof NumberParameter s -> t.setValue(s.getValue());
                         case BooleanParameter t when saved instanceof BooleanParameter s -> t.setValue(s.getValue());
-                        case CoordinateParameter t when saved instanceof CoordinateParameter s -> t.set(s.getX(), s.getY());
+                        case CoordinateParameter t when saved instanceof CoordinateParameter s ->
+                                t.set(s.getX(), s.getY());
                         default -> { }
                     }
                     break;
@@ -59,6 +60,8 @@ public abstract class ParameterSet {
 
     // public so the view layer can trigger it (Option B below)
     public void fireChanged() {
-        for (Runnable r : changeListeners) r.run();
+        for (Runnable r : changeListeners) {
+            r.run();
+        }
     }
 }

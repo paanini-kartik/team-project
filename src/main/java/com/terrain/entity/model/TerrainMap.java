@@ -36,7 +36,7 @@ public class TerrainMap {
     }
 
     public Tile getTile(int x, int y) {
-        if(!tileInBounds(x, y)) {
+        if (!tileInBounds(x, y)) {
             throw new IndexOutOfBoundsException("Tile coordinates out of bounds: (" + x + ", " + y + ")");
         }
         return tiles[x][y];

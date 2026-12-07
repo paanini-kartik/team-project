@@ -11,7 +11,8 @@ import de.articdive.jnoise.pipeline.JNoise;
 
 public class BlobApplyStrategy implements ApplyStrategy {
     @Override
-    public void execute(double radius, double centerX, double centerY, TerrainMap map, double amplitude, double scale, Random random, TileType tileType, double height) {
+    public void execute(double radius, double centerX, double centerY, TerrainMap map, double amplitude,
+                        double scale, Random random, TileType tileType, double height) {
         JNoise noise = noise(random);
         for (int x = 0; x < map.getWidth(); x++) {
             for (int y = 0; y < map.getHeight(); y++) {
@@ -22,7 +23,8 @@ public class BlobApplyStrategy implements ApplyStrategy {
         }
     }
 
-    private boolean isInBlob(double x, double y, double centerX, double centerY, double radius, double noiseAmplitude, double noiseScale, JNoise noise) {
+    private boolean isInBlob(double x, double y, double centerX, double centerY, double radius,
+                             double noiseAmplitude, double noiseScale, JNoise noise) {
         double scale = 1 / noiseScale;
         double noiseValue = noiseAmplitude * noise.evaluateNoise(x * scale, y * scale);
         double dx = x - centerX;
@@ -42,6 +44,6 @@ public class BlobApplyStrategy implements ApplyStrategy {
 
     // cone with slope 1, center at (0, 0) and the z-slice through z=0 has radius r
     private static double cone(double x, double y, double r) {
-        return - Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2)) + r;
+        return -Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2)) + r;
     }
 }
