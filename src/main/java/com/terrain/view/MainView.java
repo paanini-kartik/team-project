@@ -42,11 +42,7 @@ public class MainView extends SplitPane {
         });
 
         saveDataViewModel.addPropertyChangeListener(evt -> {
-            String name = evt.getPropertyName();
-            if (SaveDataViewModel.LOADED.equals(name)) {
-                settingsPanel.refresh(saveDataViewModel.getWorld(), saveDataViewModel.getFeatures());
-                settingsPanel.setSeed(saveDataViewModel.getSeed());
-            } else {
+            if (SaveDataViewModel.MESSAGE.equals(evt.getPropertyName())) {
                 new Alert(Alert.AlertType.INFORMATION, saveDataViewModel.getMessage()).showAndWait();
             }
         });
