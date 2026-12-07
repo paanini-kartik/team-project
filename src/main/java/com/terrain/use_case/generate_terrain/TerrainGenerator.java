@@ -31,7 +31,7 @@ public class TerrainGenerator {
 
         // adds some default noise to the map, so that it isn't just a flat plane.
         JNoise noise =JNoise.newBuilder()
-                .perlin(3301, // TODO: make this seed based on the world seed (with random.nextInt() or something)
+                .perlin(seed,
                         Interpolation.COSINE,
                         FadeFunction.QUINTIC_POLY
                 ).build();
