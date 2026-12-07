@@ -19,9 +19,10 @@ public class TerrainCleanupController {
      * @param seaLevel elevation at or below which tiles are water
      * @param treeLine elevation above which trees are not allowed
      * @param snowLine elevation above which tiles are snow
+     * @param islandMode whether the world is an island, so water below sea level is ocean
      */
-    public void execute(double seaLevel, double treeLine, double snowLine) {
-        TerrainCleanupInputData inputData = new TerrainCleanupInputData(seaLevel, treeLine, snowLine);
+    public void execute(double seaLevel, double treeLine, double snowLine, boolean islandMode) {
+        TerrainCleanupInputData inputData = new TerrainCleanupInputData(seaLevel, treeLine, snowLine, islandMode);
         terrainCleanupInteractor.execute(inputData);
     }
 }

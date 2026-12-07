@@ -24,14 +24,14 @@ public class TerrainRules {
     private final TileType seaType; // what anything at or below sea level becomes (OCEAN or WATER)
 
     /**
-     * @param seaType the final type of every tile at or below sea level: OCEAN when the map has an ocean,
-     *                otherwise WATER
+     * Builds the rules for a world. On an island, everything at or below sea level becomes OCEAN, including
+     * tiles a feature (forest, lake, river mouth, ...) painted over; otherwise it becomes freshwater (WATER).
      */
-    public TerrainRules(double seaLevel, double treeLine, double snowLine, TileType seaType) {
+    public TerrainRules(double seaLevel, double treeLine, double snowLine, boolean islandMode) {
         this.seaLevel = seaLevel;
         this.treeLine = treeLine;
         this.snowLine = snowLine;
-        this.seaType = seaType;
+        this.seaType = islandMode ? TileType.OCEAN : TileType.WATER;
     }
 
     /**
