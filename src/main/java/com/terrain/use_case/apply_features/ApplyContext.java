@@ -16,7 +16,8 @@ public class ApplyContext {
         this.applyStrategy = applyStrategy;
     }
 
-    public void useStrategy(double radius, double centerX, double centerY, TerrainMap map, double amplitude, double scale, Random random, TileType tileType, double height) {
+    public void useStrategy(double radius, double centerX, double centerY, TerrainMap map, double amplitude,
+                            double scale, Random random, TileType tileType, double height) {
         applyStrategy.execute(radius, centerX, centerY, map, amplitude, scale, random, tileType, height);
     }
 }

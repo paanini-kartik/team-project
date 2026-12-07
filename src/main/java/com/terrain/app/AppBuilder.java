@@ -34,7 +34,7 @@ public class AppBuilder {
     public MainView build() {
         SettingsPanel settingsPanel = new SettingsPanel();
         MapView mapView = new MapView();
-        int[] selected = { -1, -1 };
+        int[] selected = {-1, -1};
 
         mapView.setOnTileSelected((x, y) -> {
             selected[0] = x;

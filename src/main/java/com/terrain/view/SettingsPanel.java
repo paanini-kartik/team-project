@@ -2,7 +2,6 @@ package com.terrain.view;
 
 import java.io.File;
 import java.util.List;
-import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 import java.util.random.RandomGenerator;
@@ -132,7 +131,8 @@ public class SettingsPanel extends VBox {
         });
         HBox fileRow = new HBox(8, saveButton, loadButton);
 
-        getChildren().addAll(title, addRow, seedRow, scroll, generateButton, cleanupButton, cleanupStatus, selectedLocation, fileRow);
+        getChildren().addAll(title, addRow, seedRow, scroll, generateButton, cleanupButton, cleanupStatus,
+                selectedLocation, fileRow);
     }
 
     // asks the user for a terrain file to save to or load from; null if they cancel

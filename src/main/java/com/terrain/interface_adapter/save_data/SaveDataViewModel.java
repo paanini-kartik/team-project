@@ -20,8 +20,13 @@ public class SaveDataViewModel {
         this.features = features;
         this.seed = seed;
     }
-    public WorldSetting getWorld() { return world; }
-    public List<Feature> getFeatures() { return features; }
+    public WorldSetting getWorld() {
+        return world;
+    }
+
+    public List<Feature> getFeatures() {
+        return features;
+    }
 
     // hook to notify listeners when the message changes, so the view can display it
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);

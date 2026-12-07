@@ -1,12 +1,11 @@
 package com.terrain.use_case.save_data;
 
-import com.terrain.entity.model.TerrainMap;
 import com.terrain.use_case.apply_features.GenerationSettings;
 
 import java.io.File;
 import java.io.IOException;
 
-public class SaveDataInteractor implements SaveDataInputBoundary{
+public class SaveDataInteractor implements SaveDataInputBoundary {
     private final DataAccessInterface dataAccess;
     public final GenerationSettings settings;
     private final SaveDataOutputBoundary saveDataPresenter;

@@ -11,8 +11,21 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.terrain.entity.model.feature.parameter.*;
-import com.terrain.use_case.apply_features.*;
+import com.terrain.entity.model.feature.parameter.BooleanParameter;
+import com.terrain.entity.model.feature.parameter.CoordinateParameter;
+import com.terrain.entity.model.feature.parameter.NumberParameter;
+import com.terrain.entity.model.feature.parameter.Parameter;
+import com.terrain.entity.model.feature.parameter.ParameterSet;
+import com.terrain.use_case.apply_features.DesertFeature;
+import com.terrain.use_case.apply_features.Feature;
+import com.terrain.use_case.apply_features.ForestFeature;
+import com.terrain.use_case.apply_features.GenerationSettings;
+import com.terrain.use_case.apply_features.LakeFeature;
+import com.terrain.use_case.apply_features.MesaFeature;
+import com.terrain.use_case.apply_features.MountainFeature;
+import com.terrain.use_case.apply_features.RiverFeature;
+import com.terrain.use_case.apply_features.SavannahFeature;
+import com.terrain.use_case.apply_features.SwampFeature;
 import com.terrain.use_case.save_data.DataAccessInterface;
 
 public class TerrainBinaryStorage implements DataAccessInterface {
@@ -101,7 +114,8 @@ public class TerrainBinaryStorage implements DataAccessInterface {
                     switch (fresh) {
                         case NumberParameter t when saved instanceof NumberParameter s -> t.setValue(s.getValue());
                         case BooleanParameter t when saved instanceof BooleanParameter s -> t.setValue(s.getValue());
-                        case CoordinateParameter t when saved instanceof CoordinateParameter s -> t.set(s.getX(), s.getY());
+                        case CoordinateParameter t when saved instanceof CoordinateParameter s ->
+                                t.set(s.getX(), s.getY());
                         default -> { }
                     }
                     break;

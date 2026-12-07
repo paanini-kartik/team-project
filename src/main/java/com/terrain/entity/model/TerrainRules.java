@@ -6,11 +6,13 @@ package com.terrain.entity.model;
  * (the generator's GRASS or OCEAN) fall back to elevation bands, from low to high: sea (OCEAN or WATER), SAND, GRASS,
  * STONE (at or above the tree line), SNOW (at or above the snow line).
  * TO BE EDITED A GOOD AMOUNT
- * Note that if it is decided to be multiple tiletypes per tile, final typing will need to resolve between them (so have that logic)
+ * Note that if it is decided to be multiple tiletypes per tile, final typing will need to resolve between them
+ * (so have that logic)
  */
 public class TerrainRules {
     /** How far above sea level the sand extends. */
-    public static final double SAND_HEIGHT = 2.0; // TODO decide if this should be a parameter instead (also need to make sure this stays adjacent to river)
+    // TODO decide if this should be a parameter instead (also need to make sure this stays adjacent to river)
+    public static final double SAND_HEIGHT = 2.0;
 
     /** Default tree line, used until the user picks one. */
     public static final double DEFAULT_TREE_LINE = 170;
@@ -36,7 +38,8 @@ public class TerrainRules {
 
     /**
      * Types written by the generator's base pass rather than by a feature, so the rules may replace them.
-     * OCEAN only means "below sea level when generated", so a tile raised above sea level (e.g. by a mountain) loses it.
+     * OCEAN only means "below sea level when generated", so a tile raised above sea level (e.g. by a mountain)
+     * loses it.
      */
     private static boolean isUnclaimed(TileType type) {
         return type == null || type == TileType.GRASS || type == TileType.OCEAN;
