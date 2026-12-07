@@ -18,7 +18,6 @@ public class SaveDataInteractor implements SaveDataInputBoundary{
         this.saveDataPresenter = saveDataPresenter;
     }
 
-    // SaveDataInputBoundary methods, called by controller on save/load
     @Override
     public void save(File file) {
         try {
