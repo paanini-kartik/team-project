@@ -7,8 +7,8 @@ import com.terrain.entity.model.feature.parameter.ParameterSet;
 // All the non-feature settings for a map; also contains default values for the map generation.
 // Parameters are shown in the UI in the order they are declared here.
 public class WorldSetting extends ParameterSet {
-    public final NumberParameter height = number("Height", 256, 1, 4096);
-    public final NumberParameter width = number("Width", 256, 1, 4096);
+    public final NumberParameter height = number("Height", 256, 1, 684);
+    public final NumberParameter width = number("Width", 256, 1, 684);
     public final NumberParameter seaLevel = number("Sea level", 50, 0, 1000);
     public final NumberParameter treeLine = number("Tree line", TerrainRules.DEFAULT_TREE_LINE, 0, 1000);
     public final NumberParameter snowLine = number("Snow line", TerrainRules.DEFAULT_SNOW_LINE, 0, 1000);
