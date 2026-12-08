@@ -60,31 +60,27 @@ Terrain Generator is an application which allows for people who want to generate
 - Extensions:
   - The feature's position is not set beforehand
     - Feature is placed at (0, 0)
-### Use case 3: Save maps (lead: Sicheng)
-- Name: Save maps
+### Use case 3: Save/load maps (lead: Sicheng)
+- Name: Save/load maps
 - Primary actor: User who wants to edit multiple maps
-- Preconditions: A base terrain already exists
-- Trigger: When the "Save" button is pressed
-- Success outcome: A file with all the information needed to reproduce the map is saved on the user's computer
-- Main success scenario:
+- Preconditions:
+  - (Save) Base terrain already exists
+  - (Load) A .tmap file is on the user's computer
+- Trigger: When the "Save" or "Load" button is pressed
+- Success outcome:
+  - (Save) A file with all the information needed to reproduce the map is saved on the user's computer
+  - (Load) A map is generated based on the .tmap file the user selects
+- Main success scenario (Save):
   - The user clicks on "Save"
   - A pop-up asks what the user wants to name the file, and where to save it
   - A file gets saved to that address
-- Extensions:
-  - If save failed, alerts user with error message
-### Use case 4: Load maps (lead: Sicheng)
-- Name: Load maps
-- Primary actor: User who wants to edit multiple maps
-- Preconditions: A .tmap file is on the user's computer
-- Trigger: When the "Load" button is pressed
-- Success outcome: A map is generated based on the .tmap file the user selects
-- Main success scenario:
+- Main success scenario (Load):
   - The user clicks on "Load"
   - A pop-up asks what the user what file to load, filtered by .tmap
   - The map gets updated so that, upon "Generate" being clicked, the map displayed is the map the user loaded
 - Extensions:
-  - If load failed, alerts user with error message
-### Use case 5: Set seed (lead: Sicheng)
+  - If save or load failed, alerts user with error message
+### Use case 4: Set seed (lead: Sicheng)
 - Name: Set seed
 - Primary actor: Any user
 - Preconditions: Input seed is a natural number with 19 digits or lower
@@ -96,7 +92,7 @@ Terrain Generator is an application which allows for people who want to generate
   - If randomize is clicked, new random seed is generated
   - New seed gets saved
 
-### Use case 6: Generate terrain (lead: Darwin)
+### Use case 5: Generate terrain (lead: Darwin)
 - Name: Generate terrain
 - Primary actor: All users
 - Preconditions: The seed and parameters are set to valid values
@@ -108,7 +104,7 @@ Terrain Generator is an application which allows for people who want to generate
   - The map gets updated with the new terrain
 
 
-### Use case 7: Edit generation parameters (lead: Darwin)
+### Use case 6: Edit generation parameters (lead: Darwin)
 - Name: Edit generation parameters
 - Primary actor: User who wants to customize the terrain generation
 - Preconditions: The user has access to the generation parameters
@@ -125,9 +121,9 @@ Terrain Generator is an application which allows for people who want to generate
 |-------------|-----------------------------------|
 | Paanini     | Terrain Cleanup (1)               |
 | Jonah       | Add terrain features / biomes (2) |
-| Sicheng     | Save/Load Maps (3, 4)             |
-| Sicheng     | Seed editing (5)                  |
-| Darwin      | Generate terrain (6, 7)           |
+| Sicheng     | Save/Load Maps (3)                |
+| Sicheng     | Seed editing (4)                  |
+| Darwin      | Generate terrain (5, 6)           |
 ---
 ## Entities
 | Entity | Description |
