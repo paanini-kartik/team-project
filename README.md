@@ -83,7 +83,7 @@ Terrain Generator is an application which allows for people who want to generate
 ### Use case 4: Set seed (lead: Sicheng)
 - Name: Set seed
 - Primary actor: Any user
-- Preconditions: Input seed is a natural number with 19 digits or lower
+- Preconditions: Input seed is an integer with 19 digits or lower
 - Trigger: When the seed textbox is edited, or when the randomize button is pressed
 - Success outcome: The map's seed is changed to what the user inputted, or a new random value
 - Main success scenario:
@@ -138,8 +138,6 @@ Terrain Generator is an application which allows for people who want to generate
 | `NumberParameter` | A parameter for features requiring a numerical value, with a designated maximum and minimum |
 | `BooleanParameter` | A parameter for features requiring a true / false selection |
 | `CoordinateParameter` | A parameter for features requiring a 2D coordinate, with designated maximums and minimum for both dimensions |
-
-(Add additional entities as needed.)
 
 ---
 ## API Usage
