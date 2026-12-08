@@ -72,8 +72,9 @@ public class TerrainRules {
      * 2. Feature water (rivers, lakes) above sea level stays WATER.
      * 3. At or above the snow line is SNOW; at or above the tree line is STONE (removes trees there).
      * 4. Trees outside the tree band (i.e. on the beach) fall back to the elevation band.
-     * 5. Any other feature type (FOREST, SAND, SWAMP, ...) is kept.
-     * 6. Otherwise (GRASS, OCEAN raised above sea level, or no type), the elevation band (SAND near the shore,
+     * 5. MESA follows the same rules as GRASS: SAND near the shore, else it stays MESA.
+     * 6. Any other feature type (FOREST, SAND, SWAMP, ...) is kept.
+     * 7. Otherwise (GRASS, OCEAN raised above sea level, or no type), the elevation band (SAND near the shore,
      *    else GRASS).
      * Subject to change
      */
@@ -94,19 +95,25 @@ public class TerrainRules {
             return TileType.STONE;
         }
         if (hasTrees(tile) && !allowsTrees(tile)) {
-            return lowlandBand(elevation);
+            return lowlandBand(elevation, TileType.GRASS);
+        }
+        if (existingType == TileType.MESA) {
+            return lowlandBand(elevation, TileType.MESA);
         }
         if (!isUnclaimed(existingType)) {
             return existingType;
         }
-        return lowlandBand(elevation);
+        return lowlandBand(elevation, TileType.GRASS);
     }
 
-    /** Default type (if no existing type or grass that's subject to change due to sand) */
-    private TileType lowlandBand(double elevation) {
+    /**
+     * The type of low land: SAND near the shore, otherwise the given land type (GRASS for land with no feature,
+     * or a grass-like feature type such as MESA).
+     */
+    private TileType lowlandBand(double elevation, TileType landType) {
         if (elevation < seaLevel + SAND_HEIGHT) {
             return TileType.SAND;
         }
-        return TileType.GRASS;
+        return landType;
     }
 }
