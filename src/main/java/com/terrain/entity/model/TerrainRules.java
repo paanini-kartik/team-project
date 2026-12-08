@@ -11,7 +11,6 @@ package com.terrain.entity.model;
  */
 public class TerrainRules {
     /** How far above sea level the sand extends. */
-    // TODO decide if this should be a parameter instead (also need to make sure this stays adjacent to river)
     public static final double SAND_HEIGHT = 2.0;
 
     /** Default tree line, used until the user picks one. */
@@ -90,7 +89,8 @@ public class TerrainRules {
      * 4. Trees outside the tree band (i.e. on the beach) fall back to the elevation band.
      * 5. Swamps outside the swamp band (on the beach, or at or above the swamp line) fall back to the elevation
      *    band.
-     * 6. MESA follows the same rules as GRASS: SAND near the shore, else it stays MESA.
+     * 6. MESA and PALEGRASS (savannah) follow the same rules as GRASS: SAND near the shore, else they keep their
+     *    type.
      * 7. Any other feature type (FOREST, SAND, SWAMP, ...) is kept.
      * 8. Otherwise (GRASS, OCEAN raised above sea level, or no type), the elevation band (SAND near the shore,
      *    else GRASS).
@@ -118,8 +118,8 @@ public class TerrainRules {
         if (hasSwamp(tile) && !allowsSwamp(tile)) {
             return lowlandBand(elevation, TileType.GRASS);
         }
-        if (existingType == TileType.MESA) {
-            return lowlandBand(elevation, TileType.MESA);
+        if (existingType == TileType.MESA || existingType == TileType.PALEGRASS) {
+            return lowlandBand(elevation, existingType);
         }
         if (!isUnclaimed(existingType)) {
             return existingType;
@@ -129,7 +129,7 @@ public class TerrainRules {
 
     /**
      * The type of low land: SAND near the shore, otherwise the given land type (GRASS for land with no feature,
-     * or a grass-like feature type such as MESA).
+     * or a grass-like feature type such as MESA or PALEGRASS).
      */
     private TileType lowlandBand(double elevation, TileType landType) {
         if (elevation < seaLevel + SAND_HEIGHT) {
