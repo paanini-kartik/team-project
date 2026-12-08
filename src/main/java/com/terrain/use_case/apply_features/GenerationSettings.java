@@ -31,5 +31,11 @@ public class GenerationSettings {
         features.addAll(other.features);
     }
 
-    // TODO: reorder features, etc. (for the UI)
+    // Moves a feature so it ends up at newIndex in the list (clamped to the valid range).
+    public void moveFeature(Feature feature, int newIndex) {
+        if (!features.remove(feature)) {
+            return;
+        }
+        features.add(Math.max(0, Math.min(newIndex, features.size())), feature);
+    }
 }
