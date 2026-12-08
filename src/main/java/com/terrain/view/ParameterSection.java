@@ -1,6 +1,7 @@
 package com.terrain.view;
 
 import javafx.geometry.Insets;
+import javafx.scene.Cursor;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
@@ -19,6 +20,13 @@ import com.terrain.entity.model.feature.parameter.ParameterSet;
 // A collapsible section showing an editor for each parameter. Used for both the world settings (not removable) and
 // each feature (removable, with an x button).
 class ParameterSection extends TitledPane {
+    // grab this to drag a removable section; null for non-removable sections
+    private Label dragHandle;
+
+    Label getDragHandle() {
+        return dragHandle;
+    }
+
     // non-removable section: no x button. (world settings)
     ParameterSection(String title, ParameterSet source, Runnable onChange) {
         this(title, source, onChange, null);
@@ -47,7 +55,12 @@ class ParameterSection extends TitledPane {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox header = new HBox(new Label(title), spacer, remove);
+        dragHandle = new Label("☰");
+        dragHandle.setCursor(Cursor.OPEN_HAND);
+        dragHandle.setMinWidth(36);
+        dragHandle.setAlignment(Pos.CENTER);
+
+        HBox header = new HBox(new Label(title), spacer, dragHandle, remove);
         header.setAlignment(Pos.CENTER_LEFT);
         header.prefWidthProperty().bind(widthProperty().subtract(40));
         setGraphic(header);

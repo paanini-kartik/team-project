@@ -20,6 +20,11 @@ public class ApplyFeaturesController {
         applyFeaturesInteractor.removeFeature(feature);
     }
 
+    // Called when a feature is dragged to a new position in the list
+    public void onMoveFeature(Feature feature, int newIndex) {
+        applyFeaturesInteractor.moveFeature(feature, newIndex);
+    }
+
     // Call after the world dimensions change.
     public void onWorldSizeChanged() {
         applyFeaturesInteractor.updateMapSize();

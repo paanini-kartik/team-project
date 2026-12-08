@@ -2,6 +2,7 @@ package com.terrain.view;
 
 import java.io.File;
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 import java.util.random.RandomGenerator;
@@ -17,6 +18,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -42,6 +46,13 @@ public class SettingsPanel extends VBox {
     };
     private Consumer<Feature> onRemoveFeature = feature -> {
     };
+    private BiConsumer<Feature, Integer> onMoveFeature = (feature, index) -> {
+    };
+    private ParameterSection draggedSection;
+    private static final String DROP_ABOVE = "-fx-border-color: #3b82f6 transparent transparent transparent;"
+            + " -fx-border-width: 3 0 0 0;";
+    private static final String DROP_BELOW = "-fx-border-color: transparent transparent #3b82f6 transparent;"
+            + " -fx-border-width: 0 0 3 0;";
     private Consumer<File> onSave = file -> {
     };
     private Consumer<File> onLoad = file -> {
@@ -169,6 +180,11 @@ public class SettingsPanel extends VBox {
         this.onRemoveFeature = onRemoveFeature;
     }
 
+    // called with the feature and its new index after the user drags it to a new position
+    public void setOnMoveFeature(BiConsumer<Feature, Integer> onMoveFeature) {
+        this.onMoveFeature = onMoveFeature;
+    }
+
     public void setOnSave(Consumer<File> onSave) {
         this.onSave = onSave;
     }
@@ -217,12 +233,72 @@ public class SettingsPanel extends VBox {
         islandSettingsSection.setManaged(visible); // whether is included in layout calculations
     }
 
+    // create section for feature, add to the list, and enable dragging to reorder and x button to remove
     public void addFeatureSection(Feature feature) {
-        featureList.getChildren().add(new ParameterSection(feature.getName(), feature, () -> {
-        }, section -> {
-            featureList.getChildren().remove(section);
+        ParameterSection section = new ParameterSection(feature.getName(), feature, () -> {
+        }, s -> {
+            featureList.getChildren().remove(s);
             onRemoveFeature.accept(feature);
-        }));
+        });
+        section.setUserData(feature);
+        enableDragging(section);
+        featureList.getChildren().add(section);
+    }
+
+    // features can only be reordered among themselves: the world/island sections live in a separate holder above
+    // the feature list, so nothing can be dragged onto or above them.
+    private void enableDragging(ParameterSection section) {
+        // when the user starts dragging, we store the section being dragged so we can move it later
+        section.getDragHandle().setOnDragDetected(e -> {
+            Dragboard board = section.startDragAndDrop(TransferMode.MOVE);
+            ClipboardContent content = new ClipboardContent();
+            content.putString("feature");
+            board.setContent(content);
+            board.setDragView(section.snapshot(null, null));
+            draggedSection = section;
+            e.consume();
+        });
+
+        // when the user drags over a section, we highlight it and accept the drop if it's not the same section
+        section.setOnDragOver(e -> {
+            if (draggedSection != null && draggedSection != section) {
+                e.acceptTransferModes(TransferMode.MOVE);
+                boolean below = e.getY() > section.getHeight() / 2;
+                section.setStyle(below ? DROP_BELOW : DROP_ABOVE);
+            }
+            e.consume();
+        });
+
+        // when the user drags out of a section, we remove the highlight
+        section.setOnDragExited(e -> section.setStyle(""));
+
+        // when the user drops a section, we move the dragged section to the new position and clear the highlight
+        section.setOnDragDropped(e -> {
+            section.setStyle("");
+            boolean done = false;
+            if (draggedSection != null && draggedSection != section) {
+                int target = featureList.getChildren().indexOf(section) + (e.getY() > section.getHeight() / 2 ? 1 : 0);
+                moveSection(draggedSection, target);
+                done = true;
+            }
+            e.setDropCompleted(done);
+            e.consume();
+        });
+
+        // when the user releases the mouse, we clear the dragged section
+        section.setOnDragDone(e -> draggedSection = null);
+    }
+
+    // targetIndex is an index in the list before the dragged section is removed
+    private void moveSection(ParameterSection dragged, int targetIndex) {
+        int from = featureList.getChildren().indexOf(dragged);
+        int to = from < targetIndex ? targetIndex - 1 : targetIndex;
+        if (from < 0 || from == to) {
+            return;
+        }
+        featureList.getChildren().remove(dragged);
+        featureList.getChildren().add(to, dragged);
+        onMoveFeature.accept((Feature) dragged.getUserData(), to);
     }
 
     public void refresh(WorldSetting world, List<Feature> features) {
@@ -232,6 +308,4 @@ public class SettingsPanel extends VBox {
             addFeatureSection(f);
         }
     }
-
-    // TODO: reordering of features (important)
 }

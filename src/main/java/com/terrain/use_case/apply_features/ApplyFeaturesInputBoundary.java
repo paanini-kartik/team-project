@@ -7,5 +7,7 @@ public interface ApplyFeaturesInputBoundary {
 
     void removeFeature(Feature feature);
 
+    void moveFeature(Feature feature, int newIndex);
+
     void updateMapSize();
 }

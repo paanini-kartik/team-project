@@ -25,6 +25,11 @@ public class ApplyFeaturesInteractor implements ApplyFeaturesInputBoundary {
         settings.removeFeature(feature);
     }
 
+    @Override
+    public void moveFeature(Feature feature, int newIndex) {
+        settings.moveFeature(feature, newIndex);
+    }
+
     // so that features can know the map size, which is needed for some features (like rivers)
     @Override
     public void updateMapSize() {

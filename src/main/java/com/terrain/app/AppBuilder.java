@@ -73,6 +73,13 @@ public class AppBuilder {
         PauseTransition debounce = new PauseTransition(Duration.millis(150));
         debounce.setOnFinished(e -> generateController.execute());
 
+        // listen for changes to features and alert controller to regenerate terrain
+        settingsPanel.setOnMoveFeature((feature, index) -> {
+            applyFeaturesController.onMoveFeature(feature, index);
+            // short delay to avoid regenerating terrain too often when dragging features around
+            debounce.playFromStart();
+        });
+
         // create the save data use case and connect it to the view
         TerrainBinaryStorage dataAccess = new TerrainBinaryStorage();
         SaveDataViewModel saveDataViewModel = new SaveDataViewModel();
