@@ -20,19 +20,24 @@ public class TerrainRules {
     /** Default snow line, used until the user picks one. */
     public static final double DEFAULT_SNOW_LINE = 195;
 
+    /** Default swamp line, used until the user picks one. */
+    public static final double DEFAULT_SWAMP_LINE = 100;
+
     private final double seaLevel;
     private final double treeLine;
     private final double snowLine;
+    private final double swampLine;
     private final TileType seaType; // what anything at or below sea level becomes (OCEAN or WATER)
 
     /**
      * Builds the rules for a world. On an island, everything at or below sea level becomes OCEAN, including
      * tiles a feature (forest, lake, river mouth, ...) painted over; otherwise it becomes freshwater (WATER).
      */
-    public TerrainRules(double seaLevel, double treeLine, double snowLine, boolean islandMode) {
+    public TerrainRules(double seaLevel, double treeLine, double snowLine, double swampLine, boolean islandMode) {
         this.seaLevel = seaLevel;
         this.treeLine = treeLine;
         this.snowLine = snowLine;
+        this.swampLine = swampLine;
         this.seaType = islandMode ? TileType.OCEAN : TileType.WATER;
     }
 
@@ -65,6 +70,17 @@ public class TerrainRules {
         return !isUnderwater(tile) && elevation >= seaLevel + SAND_HEIGHT && elevation < treeLine;
     }
 
+    /** A tile is a swamp if a feature has marked it as SWAMP. */
+    public boolean hasSwamp(Tile tile) {
+        return tile.getType() == TileType.SWAMP;
+    }
+
+    /** Swamps are low, wet ground, so they only stay between the sand and the swamp line. */
+    public boolean allowsSwamp(Tile tile) {
+        double elevation = tile.getElevation();
+        return !isUnderwater(tile) && elevation >= seaLevel + SAND_HEIGHT && elevation < swampLine;
+    }
+
     /**
      * The final type of a tile. The existing type is kept unless forbidden by a rule.
      * Priority order (from highest to lowest):
@@ -72,9 +88,11 @@ public class TerrainRules {
      * 2. Feature water (rivers, lakes) above sea level stays WATER.
      * 3. At or above the snow line is SNOW; at or above the tree line is STONE (removes trees there).
      * 4. Trees outside the tree band (i.e. on the beach) fall back to the elevation band.
-     * 5. MESA follows the same rules as GRASS: SAND near the shore, else it stays MESA.
-     * 6. Any other feature type (FOREST, SAND, SWAMP, ...) is kept.
-     * 7. Otherwise (GRASS, OCEAN raised above sea level, or no type), the elevation band (SAND near the shore,
+     * 5. Swamps outside the swamp band (on the beach, or at or above the swamp line) fall back to the elevation
+     *    band.
+     * 6. MESA follows the same rules as GRASS: SAND near the shore, else it stays MESA.
+     * 7. Any other feature type (FOREST, SAND, SWAMP, ...) is kept.
+     * 8. Otherwise (GRASS, OCEAN raised above sea level, or no type), the elevation band (SAND near the shore,
      *    else GRASS).
      * Subject to change
      */
@@ -95,6 +113,9 @@ public class TerrainRules {
             return TileType.STONE;
         }
         if (hasTrees(tile) && !allowsTrees(tile)) {
+            return lowlandBand(elevation, TileType.GRASS);
+        }
+        if (hasSwamp(tile) && !allowsSwamp(tile)) {
             return lowlandBand(elevation, TileType.GRASS);
         }
         if (existingType == TileType.MESA) {

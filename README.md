@@ -33,7 +33,7 @@ Terrain Generator is an application which allows for people who want to generate
 - Success outcome: Every tile has one final, realistic type, and the cleaned-up map is displayed with a summary of what was changed
 - Main success scenario:
   - The user clicks "Clean up"
-  - Low-lying tiles become water, high tiles become stone or snow, and trees in water or above the tree line are removed
+  - Low-lying tiles become water, high tiles become stone or snow, trees in water or above the tree line are removed, and swamps above the swamp line are removed
   - Other features the user added are kept; remaining tiles become sand or grass based on elevation
   - The cleaned-up map is displayed with a summary of the trees removed
 - Extensions:
@@ -43,6 +43,8 @@ Terrain Generator is an application which allows for people who want to generate
     - Alerts user with an error message saying the tree line must be higher, and the map is not changed
   - The snow line is below the tree line
     - Alerts user with an error message saying the snow line cannot be below the tree line, and the map is not changed
+  - The swamp line is not more than 2 above sea level, so there is no room for swamps
+    - Alerts user with an error message saying the swamp line must be higher, and the map is not changed
 ### Use Case 2: Adding terrain features (lead: Jonah)
 - Name: Add a terrain feature
 - Primary actor: Environmental architect
