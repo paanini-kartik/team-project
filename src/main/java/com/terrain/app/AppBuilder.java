@@ -106,6 +106,7 @@ public class AppBuilder {
         TerrainCleanupController cleanupController = new TerrainCleanupController(cleanupInteractor);
         settingsPanel.setOnCleanup(() -> cleanupController.execute(settings.world.seaLevel.getValue(),
                 settings.world.treeLine.getValue(), settings.world.snowLine.getValue(),
+                settings.world.swampLine.getValue(),
                 settings.world.islandMode.getValue()));
 
         // Subscribe newly added features to the observer

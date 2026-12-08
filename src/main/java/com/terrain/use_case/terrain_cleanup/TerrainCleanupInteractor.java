@@ -36,10 +36,16 @@ public class TerrainCleanupInteractor implements TerrainCleanupInputBoundary {
             presenter.prepareFailView("The snow line cannot be below the tree line.");
             return;
         }
+        // Swamps sit between the top of the sand band and the swamp line, so a lower swamp line leaves no room.
+        if (inputData.getSwampLine() <= inputData.getSeaLevel() + TerrainRules.SAND_HEIGHT) {
+            presenter.prepareFailView("The swamp line must be more than " + TerrainRules.SAND_HEIGHT
+                    + " above sea level, or no swamps can exist.");
+            return;
+        }
 
         TerrainMap map = dataAccess.getTerrain();
         TerrainRules rules = new TerrainRules(inputData.getSeaLevel(), inputData.getTreeLine(),
-                inputData.getSnowLine(), inputData.isIslandMode());
+                inputData.getSnowLine(), inputData.getSwampLine(), inputData.isIslandMode());
         String[][] finalTypes = new String[map.getWidth()][map.getHeight()];
         double[][] elevations = new double[map.getWidth()][map.getHeight()];
         int treesRemovedFromWater = 0;

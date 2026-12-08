@@ -9,13 +9,17 @@ public class TerrainCleanupInputData {
     private final double treeLine;
     // This is most likely to be kept, cause it'll be the elevation after which we'll start to add snow
     private final double snowLine;
+    // elevation at and above which swamps are not allowed
+    private final double swampLine;
     // decides whether water below sea level is ocean or freshwater
     private final boolean islandMode;
 
-    public TerrainCleanupInputData(double seaLevel, double treeLine, double snowLine, boolean islandMode) {
+    public TerrainCleanupInputData(double seaLevel, double treeLine, double snowLine, double swampLine,
+                                   boolean islandMode) {
         this.seaLevel = seaLevel;
         this.treeLine = treeLine;
         this.snowLine = snowLine;
+        this.swampLine = swampLine;
         this.islandMode = islandMode;
     }
 
@@ -29,6 +33,10 @@ public class TerrainCleanupInputData {
 
     public double getSnowLine() {
         return snowLine;
+    }
+
+    public double getSwampLine() {
+        return swampLine;
     }
 
     public boolean isIslandMode() {
