@@ -8,14 +8,16 @@ public class TerrainCleanupOutputData {
     private final double[][] elevations;
     private final int treesRemovedFromWater; // Subject to change
     private final int treesRemovedAboveTreeLine; // Subject to change
+    private final int treesRemovedFromBeach;
     // May also consider outputing an actual TerrainMap object (TBD)
 
     public TerrainCleanupOutputData(String[][] finalTypes, double[][] elevations, int treesRemovedFromWater,
-                                    int treesRemovedAboveTreeLine) {
+                                    int treesRemovedAboveTreeLine, int treesRemovedFromBeach) {
         this.finalTypes = finalTypes;
         this.elevations = elevations;
         this.treesRemovedFromWater = treesRemovedFromWater;
         this.treesRemovedAboveTreeLine = treesRemovedAboveTreeLine;
+        this.treesRemovedFromBeach = treesRemovedFromBeach;
     }
 
     /** Indexed [x][y], matching TerrainMap. */
@@ -34,5 +36,10 @@ public class TerrainCleanupOutputData {
 
     public int getTreesRemovedAboveTreeLine() {
         return treesRemovedAboveTreeLine;
+    }
+
+    /** Trees on the beach: above sea level but below the top of the sand band. */
+    public int getTreesRemovedFromBeach() {
+        return treesRemovedFromBeach;
     }
 }

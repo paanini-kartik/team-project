@@ -18,7 +18,8 @@ public class TerrainCleanupPresenter implements TerrainCleanupOutputDataBoundary
     public void prepareSuccessView(TerrainCleanupOutputData outputData) {
         viewModel.setColors(ColorPalette.colorGrid(outputData.getFinalTypes(), outputData.getElevations()));
         viewModel.setSummary(outputData.getTreesRemovedFromWater() + " trees removed from water, "
-                + outputData.getTreesRemovedAboveTreeLine() + " removed above the tree line");
+                + outputData.getTreesRemovedAboveTreeLine() + " removed above the tree line, "
+                + outputData.getTreesRemovedFromBeach() + " removed from beaches");
         viewModel.setError("");
         viewModel.firePropertyChanged(TerrainCleanupViewModel.CLEANED);
     }

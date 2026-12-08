@@ -19,6 +19,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
@@ -114,6 +115,7 @@ public class SettingsPanel extends VBox {
         cleanupButton.setMaxWidth(Double.MAX_VALUE);
         cleanupButton.setOnAction(e -> onCleanup.run());
         cleanupStatus.setWrapText(true);
+        cleanupStatus.setMinHeight(Region.USE_PREF_SIZE);
 
         Button saveButton = new Button("Save");
         saveButton.setOnAction(e -> {
