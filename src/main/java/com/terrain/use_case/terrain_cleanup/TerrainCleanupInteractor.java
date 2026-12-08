@@ -44,6 +44,7 @@ public class TerrainCleanupInteractor implements TerrainCleanupInputBoundary {
         double[][] elevations = new double[map.getWidth()][map.getHeight()];
         int treesRemovedFromWater = 0;
         int treesRemovedAboveTreeLine = 0;
+        int treesRemovedFromBeach = 0;
 
         for (int x = 0; x < map.getWidth(); x++) { // Most subject to change under new logic
             for (int y = 0; y < map.getHeight(); y++) {
@@ -54,6 +55,8 @@ public class TerrainCleanupInteractor implements TerrainCleanupInputBoundary {
                         treesRemovedFromWater++;
                     } else if (rules.isAboveTreeLine(tile)) {
                         treesRemovedAboveTreeLine++;
+                    } else {
+                        treesRemovedFromBeach++; // above sea level but below the top of the sand band
                     }
                 }
                 // The original type is preserved; the rules' decision is recorded separately.
@@ -64,7 +67,7 @@ public class TerrainCleanupInteractor implements TerrainCleanupInputBoundary {
         }
 
         dataAccess.saveCleanedTerrain(map);
-        presenter.prepareSuccessView(new TerrainCleanupOutputData(
-                finalTypes, elevations, treesRemovedFromWater, treesRemovedAboveTreeLine));
+        presenter.prepareSuccessView(new TerrainCleanupOutputData(finalTypes, elevations,
+                treesRemovedFromWater, treesRemovedAboveTreeLine, treesRemovedFromBeach));
     }
 }
