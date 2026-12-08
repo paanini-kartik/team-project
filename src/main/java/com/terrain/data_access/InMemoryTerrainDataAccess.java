@@ -35,9 +35,4 @@ public class InMemoryTerrainDataAccess implements TerrainCleanupDataAccessInterf
     public TerrainMap getTerrain() {
         return terrain;
     }
-
-    @Override
-    public void saveCleanedTerrain(TerrainMap map) {
-        this.terrain = map;
-    }
 }
