@@ -14,11 +14,4 @@ public interface TerrainCleanupDataAccessInterface {
 
     /** @return the current terrain; only call this when hasTerrain() is true */
     TerrainMap getTerrain();
-
-    /**
-     * Saves the cleaned terrain. Each tile keeps its original type and now also has a final type.
-     *
-     * @param map the terrain, with every tile's final type set
-     */
-    void saveCleanedTerrain(TerrainMap map);
 }
