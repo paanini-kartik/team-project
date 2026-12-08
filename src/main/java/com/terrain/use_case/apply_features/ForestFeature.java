@@ -38,6 +38,6 @@ public class ForestFeature extends Feature implements BlobShaped {
         ApplyContext applyContext = new ApplyContext(new BlobApplyStrategy());
 
         applyContext.useStrategy(radius, location.getX(), location.getY(), map,
-                noiseAmplitude * blobIntensity, noiseScale, random, TileType.GRASS, 0);
+                noiseAmplitude * blobIntensity, noiseScale, random, TileType.FOREST, 0);
     }
 }
